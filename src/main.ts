@@ -1546,7 +1546,20 @@ async function collabView(): Promise<string> {
     }).join("") || `<div class="empty">${escapeHtml(copy.collab.empty)}</div>`}</div></div>`;
 }
 
+function inviteCodeFromUrl(): string {
+  return new URLSearchParams(location.search).get("invite") ?? "";
+}
+
+function invitedViewMarkup(): string {
+  const j = copy.join;
+  return `<div class="stack invite-view"><span class="k invite-eyebrow">${escapeHtml(j.invitedEyebrow)}</span>
+    <h2 class="h">${escapeHtml(j.invitedTitle)}</h2>
+    <p class="lead">${escapeHtml(j.invitedLead)}</p>
+    <div id="join-panel"><p class="note">${escapeHtml(copy.brand.loading)}</p></div></div>`;
+}
+
 function joinViewMarkup(): string {
+  if (inviteCodeFromUrl()) return invitedViewMarkup();
   return `<div class="stack" style="gap:22px"><h2 class="h">${escapeHtml(copy.join.title)}</h2>
     <p class="lead">${escapeHtml(copy.join.lead)}</p>
     <div class="steps">
@@ -1780,6 +1793,7 @@ function wireCodeForm(panel: HTMLElement): void {
     }
     const cardCode = /^[0-9a-f]{32}$/.test(raw) ? raw : raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     history.replaceState(null, "", `${location.pathname}?invite=${encodeURIComponent(cardCode)}#join`);
+    appView.innerHTML = joinViewMarkup();
     await joinPage();
   });
 }
@@ -2035,7 +2049,8 @@ async function joinPage(): Promise<void> {
         return;
       }
       if (!valid) {
-        setMessage(panel, copy.join.inviteInvalid, "error");
+        panel.innerHTML = `<p class="error">${escapeHtml(copy.join.inviteInvalid)}</p>${codeFormMarkup()}`;
+        wireCodeForm(panel);
         return;
       }
     }
@@ -2044,7 +2059,10 @@ async function joinPage(): Promise<void> {
       wireCodeForm(panel);
       return;
     }
-    panel.innerHTML = `<p class="note">${escapeHtml(copy.join.codeAccepted)}</p><form id="magic-link-form" class="stack"><label for="join-email">${escapeHtml(copy.join.inviteEmail)}</label><input id="join-email" type="email" name="email" autocomplete="email" required><button class="btn uv" type="submit">${escapeHtml(copy.join.sendMagicLink)}</button><p id="auth-message" class="note" aria-live="polite"></p></form>`;
+    const j = copy.join;
+    const personal = /^[0-9a-f]{32}$/.test(code);
+    panel.innerHTML = `<div class="invite-code"><span class="k">${escapeHtml(personal ? j.invitedPersonal : j.invitedCode)}</span>${personal ? "" : `<b>${escapeHtml(code.toUpperCase())}</b>`}<span class="invite-ok">${escapeHtml(j.invitedAccepted)}</span></div>
+      <form id="magic-link-form" class="stack invite-form"><label for="join-email">${escapeHtml(j.invitedEmail)}</label><input id="join-email" type="email" name="email" autocomplete="email" inputmode="email" required><button class="btn uv" type="submit">${escapeHtml(j.invitedSend)}</button><p class="note">${escapeHtml(j.invitedHow)}</p><p id="auth-message" class="note" aria-live="polite"></p></form>`;
     panel.querySelector<HTMLFormElement>("#magic-link-form")?.addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget as HTMLFormElement;
@@ -2062,9 +2080,13 @@ async function joinPage(): Promise<void> {
       });
       if (submit) {
         submit.disabled = false;
-        submit.textContent = copy.join.sendMagicLink;
+        submit.textContent = copy.join.invitedSend;
       }
-      setMessage(message, error ? `${copy.messages.linkError} ${error.message}` : copy.join.checkInbox, error ? "error" : "success");
+      if (error) {
+        setMessage(message, `${copy.messages.linkError} ${error.message}`, "error");
+        return;
+      }
+      form.innerHTML = `<p class="success">${escapeHtml(copy.join.invitedSent.replace("{email}", email))}</p>`;
     });
     return;
   }
@@ -2239,6 +2261,7 @@ function setSection(section: SiteSection): void {
 async function render(): Promise<void> {
   document.querySelector("#auth-callback-message")?.remove();
   const route = routeName();
+  document.body.classList.toggle("invite-mode", route.view === "join" && Boolean(inviteCodeFromUrl()));
   setSection(route.view === "publishing" || route.view === "author" ? "publishing" : route.view === "cofounder" ? "cofounder" : "platform");
   document.querySelectorAll<HTMLAnchorElement>("nav a").forEach((link) => {
     const target = route.view === "artist" ? "artists" : route.view === "room" ? "studio" : route.view;

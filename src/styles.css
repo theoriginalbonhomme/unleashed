@@ -233,3 +233,14 @@ body[data-section="cofounder"] .invitation-prompt{display:none}
 .portrait-initials{display:grid;place-items:center;background:var(--tq);color:var(--on);font:400 clamp(56px,12vw,120px)/1 var(--display);letter-spacing:-.03em}
 .code-row{display:flex;gap:8px;flex-wrap:wrap}.code-row input{flex:1 1 160px;font:700 18px var(--mono);letter-spacing:.12em;text-transform:uppercase}.code-row input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;font-size:15px}.card-code{font-family:var(--mono);letter-spacing:.12em}
 .author .mono-line{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tq-text);margin:0}.author .back{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+
+.invite-view{max-width:520px;gap:16px}
+.invite-view .h{margin:0}
+.invite-eyebrow{color:var(--tq-text);font-weight:700}
+.invite-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid var(--ink);padding:12px 14px;margin-bottom:14px}
+.invite-code b{font:700 22px var(--mono);letter-spacing:.12em}
+.invite-ok{margin-left:auto;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--yellow);color:var(--on);padding:3px 8px}
+.invite-form input{font-size:17px;padding:12px}
+.invite-form .btn{width:100%;padding:14px}
+.invite-mode .invitation-prompt,.invite-mode .header-actions,.invite-mode header nav,.invite-mode #tagline,.invite-mode footer{display:none}
+.invite-mode .word{font-size:clamp(40px,11vw,96px)}
