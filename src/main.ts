@@ -874,7 +874,7 @@ function demoList(callId: string, demos: DemoRow[]): string {
   return `<section class="demo-list stack"><h3 class="crate"><span>${escapeHtml(copy.collab.demos)}</span><span>${demos.length}</span></h3>
     ${demos.map((demo) => `<article class="demo-entry">
       <div class="demo-entry-heading"><b>${escapeHtml(demo.name)}</b><span class="note">${escapeHtml(copy.collab.demoDate)} · ${escapeHtml(new Date(demo.created_at).toLocaleDateString())}</span></div>
-      <a href="${escapeHtml(demo.link)}" target="_blank" rel="noopener">${escapeHtml(demo.link)}</a>
+      <a href="${escapeHtml(safeUrl(demo.link))}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(demo.link)}</a> <span class="note">${escapeHtml(linkDomain(demo.link))}</span>
       ${demo.message ? `<p>${escapeHtml(demo.message)}</p>` : ""}
       <label class="k" for="demo-status-${escapeHtml(demo.id)}">${escapeHtml(copy.collab.demoStatus)}</label>
       <select id="demo-status-${escapeHtml(demo.id)}" data-demo-status="${escapeHtml(demo.id)}" data-call-id="${escapeHtml(callId)}">${(["new", "listened", "replied"] as const).map((status) => `<option value="${status}"${demo.status === status ? " selected" : ""}>${escapeHtml(demoStatusLabel(status))}</option>`).join("")}</select>
@@ -998,14 +998,17 @@ function demoFormMarkup(callId: string): string {
 
 function allowedDemoUrl(value: string): string {
   const url = safeUrl(value.trim());
-  if (!url) return "";
-  const host = new URL(url).hostname.toLowerCase();
-  const allowed = [
-    "soundcloud.com", "mixcloud.com", "youtube.com", "youtu.be",
-    "drive.google.com", "docs.google.com", "dropbox.com", "dropboxusercontent.com",
-    "wetransfer.com", "we.tl",
-  ];
-  return allowed.some((domain) => host === domain || host.endsWith(`.${domain}`)) ? url : "";
+  if (!url || url.length > 2048) return "";
+  const host = new URL(url).hostname;
+  return host.includes(".") ? url : "";
+}
+
+function linkDomain(value: string): string {
+  try {
+    return new URL(value).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
 }
 
 function wireCallAndDemoForms(): void {
