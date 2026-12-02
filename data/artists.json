@@ -44,5 +44,17 @@
     ],
     "wordmark": "img/bonhomme-wordmark.svg",
     "meaning": "Bonhomme: old French for “good man”"
+  },
+  {
+    "slug": "raji",
+    "name": "Raji",
+    "aliases": [],
+    "roles": [
+      "Singer",
+      "Songwriter"
+    ],
+    "incognito": true,
+    "open_to_unleash": false,
+    "links": []
   }
 ]
