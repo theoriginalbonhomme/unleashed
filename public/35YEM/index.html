@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="35Y: raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest, 1993–2028.">
+<meta name="theme-color" content="#242323">
+<title>35Y · Eesti elektrooniline muusika 1993–2028</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: Unleashed shell (charcoal, turquoise, riso yellow). A night-time hero with a 35-year timeline, then eras, outputs, archive numbers, the book, the plan. */
+:root{
+  --bg:#F2F0E9; --card:#FBFAF6; --ink:#242323; --dim:#4D4B48; --line:#D9D6CC;
+  --tq:#00B8C7; --tq-text:#007680; --yellow:#FFE800; --on:#242323;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#242323; --card:#2E2D2C; --ink:#F2F0E9; --dim:#B8B4AA; --line:#403E3C; --tq-text:#00B8C7; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#242323; --card:#2E2D2C; --ink:#F2F0E9; --dim:#B8B4AA; --line:#403E3C; --tq-text:#00B8C7; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;text-wrap:balance;margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tq-text)}
+a{color:var(--tq-text)}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+
+.draft{background:var(--yellow);color:var(--on);font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.draft .wrap{padding-block:8px}
+
+.hero{background:#242323;color:#F2F0E9;border-bottom:6px solid var(--yellow)}
+.hero .wrap{padding-block:56px 44px;display:grid;gap:28px}
+.hero .label{color:#00B8C7}
+.hero h1{font-size:clamp(52px,12vw,150px);letter-spacing:-.025em;text-transform:uppercase}
+.hero h1 span{color:var(--yellow)}
+.hero p{max-width:600px;font-size:19px;color:#E4E1D8;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--display);font-size:16px;letter-spacing:.02em;padding:14px 22px;border:2px solid currentColor;background:transparent;color:inherit;text-decoration:none;cursor:pointer;display:inline-block;border-radius:2px}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#242323}
+
+.timeline{position:relative;height:58px;margin-top:6px}
+.timeline .bar{position:absolute;left:0;right:0;top:20px;height:4px;background:#403E3C}
+.timeline .fill{position:absolute;left:0;top:20px;height:4px;background:#00B8C7;width:var(--to)}
+.timeline .now{position:absolute;top:20px;height:4px;background:var(--yellow);left:var(--from);right:0}
+.timeline .tick{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:22px;font-family:var(--mono);font-size:12px;color:#B8B4AA}
+.timeline .tick::before{content:"";width:2px;height:14px;background:#F2F0E9;margin-top:15px;order:-1}
+.timeline .tick:first-child{transform:none;justify-items:start}
+.timeline .tick:last-child{transform:translateX(-100%);justify-items:end;color:var(--yellow)}
+@media (max-width:520px){.timeline .tick.opt{display:none}}
+
+section{padding-block:56px;border-bottom:1px solid var(--line)}
+.head{display:grid;gap:10px;margin-bottom:28px;max-width:660px}
+.head h2{font-size:clamp(34px,6vw,58px);text-transform:uppercase;letter-spacing:-.01em}
+.head p{margin:0;color:var(--dim)}
+
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.era{background:var(--card);border:1px solid var(--line);padding:20px;display:grid;gap:10px;align-content:start;min-width:0}
+.era .yrs{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--tq-text);font-weight:700}
+.era h3{font-size:26px;text-transform:uppercase}
+.era p{margin:0;color:var(--dim)}
+.era.next{border-top:4px solid var(--yellow)}
+
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 16px}
+.perk{border-top:3px solid var(--tq);padding-top:14px;min-width:0}
+.perk h3{font-size:22px;margin-bottom:6px;text-transform:uppercase}
+.perk p{margin:0;color:var(--dim)}
+.perk.core{border-top-color:var(--yellow)}
+
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-bottom:18px}
+.num{border-left:4px solid var(--tq);padding-left:14px;min-width:0}
+.num b{font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1;display:block;letter-spacing:-.02em}
+.num span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.note{font-size:14px;color:var(--dim);margin:0;max-width:62ch}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);padding:20px;min-width:0}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);color:var(--tq-text);display:block;margin-bottom:8px}
+.steps b{font-family:var(--display);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
+.steps span{color:var(--dim)}
+.steps li.end{background:#242323;color:#F2F0E9;border-color:#242323}
+.steps li.end::before{color:var(--yellow)}
+.steps li.end span{color:#E4E1D8}
+
+.call{background:#242323;color:#F2F0E9;border-bottom:6px solid var(--tq)}
+.call .head p{color:#E4E1D8}
+.call .label{color:#00B8C7}
+.call ul{margin:0;padding-left:20px;display:grid;gap:6px;color:#E4E1D8;max-width:62ch}
+
+footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--dim)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<div class="draft"><div class="wrap">Mustand arutamiseks. Midagi pole veel kinnitatud.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="label">35Y · Eesti elektrooniline muusika · 1993–2028</div>
+    <h1>35 aastat<br>pärast <span>südaööd.</span></h1>
+    <p>Raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest. Esimestest pidudest 1993. aastal kuni tänaste klubideni. Ilmub 2028.</p>
+    <div class="cta">
+      <a class="btn primary" href="#raamat">Vaata raamatut</a>
+      <a class="btn" href="#arhiiv">Sul on flaiereid?</a>
+    </div>
+    <div class="timeline" style="--to:74.3%;--from:74.3%" role="img" aria-label="Ajajoon 1993 kuni 2028: arhiiviaeg 1993–2019, uus aeg 2019–2026, ilmumine 2028">
+      <div class="bar"></div><div class="fill"></div><div class="now"></div>
+      <div class="tick" style="left:0">1993</div>
+      <div class="tick opt" style="left:20%">2000</div>
+      <div class="tick opt" style="left:48.6%">2010</div>
+      <div class="tick" style="left:74.3%">2019</div>
+      <div class="tick opt" style="left:94.3%">2026</div>
+      <div class="tick" style="left:100%">2028</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="ajastud"><div class="wrap">
+    <div class="head">
+      <div class="label">Kaks ajastut</div>
+      <h2>Lugu, mis pole veel lõppenud.</h2>
+      <p>Projekt algas 2019 kui 25 aasta raamat. Seitse aastat hiljem on lugu pikem ja uus peatükk sama oluline kui vana.</p>
+    </div>
+    <div class="eras">
+      <article class="era">
+        <div class="yrs">1993–2019</div>
+        <h3>Arhiiviaeg</h3>
+        <p>Esimesed reivid, klubid, peosarjad, leibelid ja plaadipoed. Selle ajastu uurimistöö algas 2019 ja on suures osas juba kogutud.</p>
+      </article>
+      <article class="era">
+        <div class="yrs">2019–2026</div>
+        <h3>Uus aeg</h3>
+        <p>Pandeemia pani klubid kinni. Siis tulid peod tagasi ja kasvas peale uus põlvkond. Seda osa pole veel keegi kirja pannud.</p>
+      </article>
+      <article class="era next">
+        <div class="yrs">2028</div>
+        <h3>35 aastat</h3>
+        <p>Raamat ilmub, arhiiv on avatud ja skene tuleb kokku. Need, kes peod tegid, ja need, kes neid praegu teevad.</p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="mis"><div class="wrap">
+    <div class="head">
+      <div class="label">Mis sellest sünnib</div>
+      <h2>Raamat on keskel.</h2>
+      <p>Kõik muu kasvab samast materjalist ja aitab raamatul sündida.</p>
+    </div>
+    <div class="perks">
+      <div class="perk core"><h3>Raamat</h3><p>Peosarjad ajalises järjekorras, korraldajate portreed ja nende endi tekstid, flaierid, peopaigad ja fotod erakogudest.</p></div>
+      <div class="perk"><h3>Elav arhiiv</h3><p>Avatud andmebaas DJ-dest, peosarjadest ja kohtadest Unleashedis. Skene saab ise lisada ja parandada.</p></div>
+      <div class="perk"><h3>Intervjuud</h3><p>Korraldajate ja DJ-de lood salvestatakse. Neist saavad raamatu tekstid ja podcasti sari.</p></div>
+      <div class="perk"><h3>Kogumik</h3><p>Eri ajastute Eesti artistide lood ühel väljaandel. Plaanis vinüülina.</p></div>
+      <div class="perk"><h3>Õhtud</h3><p>Iga ajastu saab oma õhtu. Launch toob kokku need, kes skene tegid.</p></div>
+      <div class="perk"><h3>Näitus</h3><p>Flaierid ja fotod seinale, enne kui need kastides kaotsi lähevad.</p></div>
+    </div>
+  </div></section>
+
+  <section id="arhiiv-praegu"><div class="wrap">
+    <div class="head">
+      <div class="label">Arhiiv täna</div>
+      <h2>Pool tööd on tehtud.</h2>
+    </div>
+    <div class="nums">
+      <div class="num"><b>1100+</b><span>Eesti DJ-d ja artistid</span></div>
+      <div class="num"><b>~190</b><span>Peosarja ja festivali</span></div>
+      <div class="num"><b>~110</b><span>Klubi ja peopaika</span></div>
+      <div class="num"><b>35</b><span>Aastat</span></div>
+    </div>
+    <p class="note">Nimekirjad on kogutud alates 2019. Need on poolikud ja vajavad skene abi: kuupäevad, line-upid, korraldajad ja fotod.</p>
+  </div></section>
+
+  <section id="raamat"><div class="wrap">
+    <div class="head">
+      <div class="label">Raamatu ülesehitus</div>
+      <h2>Õhtust hommikuni.</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Sissejuhatus</b><span>Kust Eesti elektrooniline muusika tuli, mis teeb siinse skene eriliseks ja kus ollakse täna.</span></li>
+      <li><b>Peosarjad</b><span>Ajalises järjekorras. Iga korraldaja saab portree ja lehe enda tekstiga.</span></li>
+      <li><b>Kümnendid</b><span>Iga kümnendi kokkuvõte: olulisemad õhtud, artistid, klubid, veebid ja plaadipoed.</span></li>
+      <li><b>Flaierid</b><span>Kogutud flaierid läbi aegade, ajalises järjekorras.</span></li>
+      <li><b>Peopaigad</b><span>Klubid, punkrid, lennuväljad ja tehased. Fotod ja mälestused.</span></li>
+      <li><b>Erakogud</b><span>Fotod, mida pole kunagi avaldatud.</span></li>
+      <li><b>Indeksid</b><span>Eesti ja välismaa DJ-d tähestikulises järjekorras, iga nime juures õhtud ja kuupäevad.</span></li>
+      <li class="end"><b>Autogrammid</b><span>Tühjad lehed lõpus. Too raamat peole ja lase DJ-l alla kirjutada.</span></li>
+    </ol>
+  </div></section>
+
+  <section id="plaan"><div class="wrap">
+    <div class="head">
+      <div class="label">Plaan</div>
+      <h2>Teekond 2028-sse.</h2>
+      <p>Ettepanek. Ajad ja rollid lepitakse tiimiga kokku.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Tiim ja kokkulepped</b><span>Rollid, autorid ja õigused kirja enne, kui töö algab.</span></li>
+      <li><b>Rahastus</b><span>Kultuurkapital, partnerid ja ühisrahastus.</span></li>
+      <li><b>Arhiiv avaneb</b><span>Kogumine ja intervjuud. Skene täiendab nimekirju.</span></li>
+      <li><b>Kirjutamine ja kujundus</b><span>Tekstid, pildivalik, õigused ja küljendus.</span></li>
+      <li class="end"><b>2028 · Ilmumine</b><span>Raamat, kogumik ja launch-õhtu.</span></li>
+    </ol>
+  </div></section>
+
+  <section id="arhiiv" class="call"><div class="wrap">
+    <div class="head">
+      <div class="label">Sul on kastis flaiereid?</div>
+      <h2>Ära viska midagi ära.</h2>
+      <p>Kui arhiiv avaneb, saad oma materjali üles laadida. Hoia seni alles:</p>
+    </div>
+    <ul>
+      <li>flaierid ja plakatid</li>
+      <li>fotod ja videod pidudelt</li>
+      <li>mixtape'id ja salvestised</li>
+      <li>lood, mida keegi teine ei tea</li>
+    </ul>
+    <p class="note" style="color:#B8B4AA;margin-top:18px">Iga pilt ja tekst ilmub ainult autori loal ja tema nimega.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>35Y · Unleashed Publishing</span>
+  <a href="../">Unleashed · In service of art</a>
+</div></footer>
+
+</body>
+</html>
