@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="35Y: raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest, 1993–2028.">
+<meta name="description" content="35Y: raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest, 1993–2028. A book, archive, compilation and nights on Estonia's electronic dance music scene.">
 <meta name="theme-color" content="#242323">
 <title>35Y · Eesti elektrooniline muusika 1993–2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;700&display=swap">
 <style>
-/* Layout: Unleashed shell (charcoal, turquoise, riso yellow). A night-time hero with a 35-year timeline, then eras, outputs, archive numbers, the book, the plan. */
+/* Layout: Unleashed shell (charcoal, turquoise, riso yellow). Night-time hero with a 35-year timeline, then eras, outputs, the archive as it stands, the book, the plan. Estonian and English in one page. */
 :root{
   --bg:#F2F0E9; --card:#FBFAF6; --ink:#242323; --dim:#4D4B48; --line:#D9D6CC;
   --tq:#00B8C7; --tq-text:#007680; --yellow:#FFE800; --on:#242323;
@@ -20,12 +20,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#242323; --card:#2E2D2C; --ink:#F2F0E9; --dim:#B8B4AA; --line:#403E3C; --tq-text:#00B8C7; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#242323; --card:#2E2D2C; --ink:#F2F0E9; --dim:#B8B4AA; --line:#403E3C; --tq-text:#00B8C7; color-scheme:dark}
-
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
-img{max-width:100%}
+.en{display:none}
+html[data-lang="en"] .en{display:inline}
+html[data-lang="en"] .et{display:none}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.95;text-wrap:balance;margin:0}
 .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--tq-text)}
@@ -33,13 +33,16 @@ a{color:var(--tq-text)}
 :focus-visible{outline:3px solid var(--tq);outline-offset:2px}
 
 .draft{background:var(--yellow);color:var(--on);font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.draft .wrap{padding-block:8px}
+.draft .wrap{padding-block:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.langs{display:flex;gap:2px}
+.langs button{font:700 12px var(--mono);letter-spacing:.08em;padding:4px 9px;border:1.5px solid #242323;background:transparent;color:#242323;border-radius:2px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:#242323;color:var(--yellow)}
 
 .hero{background:#242323;color:#F2F0E9;border-bottom:6px solid var(--yellow)}
 .hero .wrap{padding-block:56px 44px;display:grid;gap:28px}
 .hero .label{color:#00B8C7}
-.hero h1{font-size:clamp(52px,12vw,150px);letter-spacing:-.025em;text-transform:uppercase}
-.hero h1 span{color:var(--yellow)}
+.hero h1{font-size:clamp(50px,11.5vw,146px);letter-spacing:-.025em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--yellow)}
 .hero p{max-width:600px;font-size:19px;color:#E4E1D8;margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{font-family:var(--display);font-size:16px;letter-spacing:.02em;padding:14px 22px;border:2px solid currentColor;background:transparent;color:inherit;text-decoration:none;cursor:pointer;display:inline-block;border-radius:2px}
@@ -47,12 +50,12 @@ a{color:var(--tq-text)}
 
 .timeline{position:relative;height:58px;margin-top:6px}
 .timeline .bar{position:absolute;left:0;right:0;top:20px;height:4px;background:#403E3C}
-.timeline .fill{position:absolute;left:0;top:20px;height:4px;background:#00B8C7;width:var(--to)}
-.timeline .now{position:absolute;top:20px;height:4px;background:var(--yellow);left:var(--from);right:0}
+.timeline .fill{position:absolute;left:0;top:20px;height:4px;background:#00B8C7;width:74.3%}
+.timeline .now{position:absolute;top:20px;height:4px;background:var(--yellow);left:74.3%;right:0}
 .timeline .tick{position:absolute;top:0;transform:translateX(-50%);display:grid;justify-items:center;gap:22px;font-family:var(--mono);font-size:12px;color:#B8B4AA}
 .timeline .tick::before{content:"";width:2px;height:14px;background:#F2F0E9;margin-top:15px;order:-1}
-.timeline .tick:first-child{transform:none;justify-items:start}
-.timeline .tick:last-child{transform:translateX(-100%);justify-items:end;color:var(--yellow)}
+.timeline .tick.first{transform:none;justify-items:start}
+.timeline .tick.last{transform:translateX(-100%);justify-items:end;color:var(--yellow)}
 @media (max-width:520px){.timeline .tick.opt{display:none}}
 
 section{padding-block:56px;border-bottom:1px solid var(--line)}
@@ -79,14 +82,39 @@ section{padding-block:56px;border-bottom:1px solid var(--line)}
 .num span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .note{font-size:14px;color:var(--dim);margin:0;max-width:62ch}
 
+.vault{display:grid;gap:36px;margin-top:40px}
+.vault h3{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;line-height:1.4}
+.vault h3 small{font-weight:400;letter-spacing:.04em;color:var(--tq-text)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font:400 13px var(--mono);padding:5px 9px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere;max-width:100%}
+.more{margin-top:8px}
+.more summary{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tq-text);cursor:pointer;padding:6px 0}
+.more[open] summary{margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 26px}
+.two>*{min-width:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:600}
+.rows span{grid-column:1;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.rows time{grid-column:2;grid-row:1/span 2;align-self:center;font:400 12px var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.event{background:#242323;color:#F2F0E9;padding:20px;display:grid;gap:12px;min-width:0}
+.event .label{color:#00B8C7}
+.event h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.event .meta{font:400 12px var(--mono);color:#B8B4AA}
+.tablewrap{overflow-x:auto}
+.event table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+.event td{padding:7px 8px 7px 0;border-top:1px solid #403E3C;vertical-align:top;color:#E4E1D8}
+.event td:nth-child(3),.event td:nth-child(4){font:400 12px var(--mono);color:#B8B4AA;white-space:nowrap}
+.event td b{color:#F2F0E9;font-weight:600}
+
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);padding:20px;min-width:0}
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);color:var(--tq-text);display:block;margin-bottom:8px}
 .steps b{font-family:var(--display);font-weight:400;font-size:20px;display:block;margin-bottom:4px}
-.steps span{color:var(--dim)}
+.steps li>span{color:var(--dim)}
 .steps li.end{background:#242323;color:#F2F0E9;border-color:#242323}
 .steps li.end::before{color:var(--yellow)}
-.steps li.end span{color:#E4E1D8}
+.steps li.end>span{color:#E4E1D8}
 
 .call{background:#242323;color:#F2F0E9;border-bottom:6px solid var(--tq)}
 .call .head p{color:#E4E1D8}
@@ -99,25 +127,31 @@ footer a{color:inherit}
 </head>
 <body>
 
-<div class="draft"><div class="wrap">Mustand arutamiseks. Midagi pole veel kinnitatud.</div></div>
+<div class="draft"><div class="wrap">
+  <span><span class="et">Mustand arutamiseks. Midagi pole veel kinnitatud.</span><span class="en" lang="en">Draft for discussion. Nothing is confirmed yet.</span></span>
+  <div class="langs" role="group" aria-label="Keel / Language">
+    <button type="button" data-set="et" aria-pressed="true">EST</button>
+    <button type="button" data-set="en" aria-pressed="false">ENG</button>
+  </div>
+</div></div>
 
 <header class="hero">
   <div class="wrap">
-    <div class="label">35Y · Eesti elektrooniline muusika · 1993–2028</div>
-    <h1>35 aastat<br>pärast <span>südaööd.</span></h1>
-    <p>Raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest. Esimestest pidudest 1993. aastal kuni tänaste klubideni. Ilmub 2028.</p>
+    <div class="label"><span class="et">35Y · Eesti elektrooniline muusika · 1993–2028</span><span class="en" lang="en">35Y · Estonian electronic music · 1993–2028</span></div>
+    <h1><span class="et">35 aastat<br>pärast <em>südaööd.</em></span><span class="en" lang="en">35 years<br>after <em>midnight.</em></span></h1>
+    <p><span class="et">Raamat, arhiiv, kogumik ja õhtud Eesti elektroonilise tantsumuusika skenest. Esimestest pidudest 1993. aastal kuni tänaste klubideni. Ilmub 2028.</span><span class="en" lang="en">A book, an archive, a compilation and nights about Estonia's electronic dance music scene. From the first parties in 1993 to the clubs of today. Out in 2028.</span></p>
     <div class="cta">
-      <a class="btn primary" href="#raamat">Vaata raamatut</a>
-      <a class="btn" href="#arhiiv">Sul on flaiereid?</a>
+      <a class="btn primary" href="#arhiiv-praegu"><span class="et">Vaata arhiivi</span><span class="en" lang="en">See the archive</span></a>
+      <a class="btn" href="#raamat"><span class="et">Raamatu ülesehitus</span><span class="en" lang="en">Inside the book</span></a>
     </div>
-    <div class="timeline" style="--to:74.3%;--from:74.3%" role="img" aria-label="Ajajoon 1993 kuni 2028: arhiiviaeg 1993–2019, uus aeg 2019–2026, ilmumine 2028">
+    <div class="timeline" role="img" aria-label="1993–2019, 2019–2026, 2028">
       <div class="bar"></div><div class="fill"></div><div class="now"></div>
-      <div class="tick" style="left:0">1993</div>
+      <div class="tick first" style="left:0">1993</div>
       <div class="tick opt" style="left:20%">2000</div>
       <div class="tick opt" style="left:48.6%">2010</div>
       <div class="tick" style="left:74.3%">2019</div>
       <div class="tick opt" style="left:94.3%">2026</div>
-      <div class="tick" style="left:100%">2028</div>
+      <div class="tick last" style="left:100%">2028</div>
     </div>
   </div>
 </header>
@@ -125,104 +159,132 @@ footer a{color:inherit}
 <main>
   <section id="ajastud"><div class="wrap">
     <div class="head">
-      <div class="label">Kaks ajastut</div>
-      <h2>Lugu, mis pole veel lõppenud.</h2>
-      <p>Projekt algas 2019 kui 25 aasta raamat. Seitse aastat hiljem on lugu pikem ja uus peatükk sama oluline kui vana.</p>
+      <div class="label"><span class="et">Kaks ajastut</span><span class="en" lang="en">Two eras</span></div>
+      <h2><span class="et">Lugu, mis pole veel lõppenud.</span><span class="en" lang="en">A story that hasn't ended.</span></h2>
+      <p><span class="et">Projekt algas 2019 kui 25 aasta raamat. Seitse aastat hiljem on lugu pikem ja uus peatükk sama oluline kui vana.</span><span class="en" lang="en">The project began in 2019 as a 25-year book. Seven years on, the story is longer, and the new chapter matters as much as the old one.</span></p>
     </div>
     <div class="eras">
       <article class="era">
         <div class="yrs">1993–2019</div>
-        <h3>Arhiiviaeg</h3>
-        <p>Esimesed reivid, klubid, peosarjad, leibelid ja plaadipoed. Selle ajastu uurimistöö algas 2019 ja on suures osas juba kogutud.</p>
+        <h3><span class="et">Arhiiviaeg</span><span class="en" lang="en">The archive era</span></h3>
+        <p><span class="et">Esimesed reivid, klubid, peosarjad, leibelid ja plaadipoed. Selle ajastu uurimistöö algas 2019 ja on suures osas juba kogutud.</span><span class="en" lang="en">The first raves, clubs, party series, labels and record shops. Research on this era began in 2019 and much of it is already collected.</span></p>
       </article>
       <article class="era">
         <div class="yrs">2019–2026</div>
-        <h3>Uus aeg</h3>
-        <p>Pandeemia pani klubid kinni. Siis tulid peod tagasi ja kasvas peale uus põlvkond. Seda osa pole veel keegi kirja pannud.</p>
+        <h3><span class="et">Uus aeg</span><span class="en" lang="en">The new era</span></h3>
+        <p><span class="et">Pandeemia pani klubid kinni. Siis tulid peod tagasi ja kasvas peale uus põlvkond. Seda osa pole veel keegi kirja pannud.</span><span class="en" lang="en">The pandemic closed the clubs. Then the parties came back and a new generation grew up. Nobody has written this part down yet.</span></p>
       </article>
       <article class="era next">
         <div class="yrs">2028</div>
-        <h3>35 aastat</h3>
-        <p>Raamat ilmub, arhiiv on avatud ja skene tuleb kokku. Need, kes peod tegid, ja need, kes neid praegu teevad.</p>
+        <h3><span class="et">35 aastat</span><span class="en" lang="en">35 years</span></h3>
+        <p><span class="et">Raamat ilmub, arhiiv on avatud ja skene tuleb kokku. Need, kes peod tegid, ja need, kes neid praegu teevad.</span><span class="en" lang="en">The book comes out, the archive is open and the scene comes together. The people who made the parties, and the people making them now.</span></p>
       </article>
     </div>
   </div></section>
 
   <section id="mis"><div class="wrap">
     <div class="head">
-      <div class="label">Mis sellest sünnib</div>
-      <h2>Raamat on keskel.</h2>
-      <p>Kõik muu kasvab samast materjalist ja aitab raamatul sündida.</p>
+      <div class="label"><span class="et">Mis sellest sünnib</span><span class="en" lang="en">What comes out of it</span></div>
+      <h2><span class="et">Raamat on keskel.</span><span class="en" lang="en">The book is at the centre.</span></h2>
+      <p><span class="et">Kõik muu kasvab samast materjalist ja aitab raamatul sündida.</span><span class="en" lang="en">Everything else grows from the same material and helps the book happen.</span></p>
     </div>
     <div class="perks">
-      <div class="perk core"><h3>Raamat</h3><p>Peosarjad ajalises järjekorras, korraldajate portreed ja nende endi tekstid, flaierid, peopaigad ja fotod erakogudest.</p></div>
-      <div class="perk"><h3>Elav arhiiv</h3><p>Avatud andmebaas DJ-dest, peosarjadest ja kohtadest Unleashedis. Skene saab ise lisada ja parandada.</p></div>
-      <div class="perk"><h3>Intervjuud</h3><p>Korraldajate ja DJ-de lood salvestatakse. Neist saavad raamatu tekstid ja podcasti sari.</p></div>
-      <div class="perk"><h3>Kogumik</h3><p>Eri ajastute Eesti artistide lood ühel väljaandel. Plaanis vinüülina.</p></div>
-      <div class="perk"><h3>Õhtud</h3><p>Iga ajastu saab oma õhtu. Launch toob kokku need, kes skene tegid.</p></div>
-      <div class="perk"><h3>Näitus</h3><p>Flaierid ja fotod seinale, enne kui need kastides kaotsi lähevad.</p></div>
+      <div class="perk core"><h3><span class="et">Raamat</span><span class="en" lang="en">The book</span></h3><p><span class="et">Peosarjad ajalises järjekorras, korraldajate portreed ja nende endi tekstid, flaierid, peopaigad ja fotod erakogudest.</span><span class="en" lang="en">Party series in order, promoter portraits with their own texts, flyers, venues and photos from private collections.</span></p></div>
+      <div class="perk"><h3><span class="et">Elav arhiiv</span><span class="en" lang="en">Living archive</span></h3><p><span class="et">Avatud andmebaas DJ-dest, peosarjadest ja kohtadest Unleashedis. Skene saab ise lisada ja parandada.</span><span class="en" lang="en">An open database of DJs, party series and venues on Unleashed. The scene can add to it and correct it.</span></p></div>
+      <div class="perk"><h3><span class="et">Intervjuud</span><span class="en" lang="en">Interviews</span></h3><p><span class="et">Korraldajate ja DJ-de lood salvestatakse. Neist saavad raamatu tekstid ja podcasti sari.</span><span class="en" lang="en">Promoters and DJs tell their stories on record. They become the book's texts and a podcast series.</span></p></div>
+      <div class="perk"><h3><span class="et">Kogumik</span><span class="en" lang="en">Compilation</span></h3><p><span class="et">Eri ajastute Eesti artistide lood ühel väljaandel. Plaanis vinüülina.</span><span class="en" lang="en">Tracks by Estonian artists from every era on one release. Planned on vinyl.</span></p></div>
+      <div class="perk"><h3><span class="et">Õhtud</span><span class="en" lang="en">Nights</span></h3><p><span class="et">Iga ajastu saab oma õhtu. Launch toob kokku need, kes skene tegid.</span><span class="en" lang="en">Each era gets its own night. The launch brings together the people who made the scene.</span></p></div>
+      <div class="perk"><h3><span class="et">Näitus</span><span class="en" lang="en">Exhibition</span></h3><p><span class="et">Flaierid ja fotod seinale, enne kui need kastides kaotsi lähevad.</span><span class="en" lang="en">Flyers and photos on the wall, before they get lost in boxes.</span></p></div>
     </div>
   </div></section>
 
   <section id="arhiiv-praegu"><div class="wrap">
     <div class="head">
-      <div class="label">Arhiiv täna</div>
-      <h2>Pool tööd on tehtud.</h2>
+      <div class="label"><span class="et">Arhiiv täna</span><span class="en" lang="en">The archive today</span></div>
+      <h2><span class="et">Pool tööd on tehtud.</span><span class="en" lang="en">Half the work is done.</span></h2>
+      <p><span class="et">Siin on osa sellest, mis on juba kogutud. Nimekirjad on toored ja poolikud.</span><span class="en" lang="en">Here is some of what has been collected so far. The lists are raw and incomplete.</span></p>
     </div>
     <div class="nums">
-      <div class="num"><b>1100+</b><span>Eesti DJ-d ja artistid</span></div>
-      <div class="num"><b>~190</b><span>Peosarja ja festivali</span></div>
-      <div class="num"><b>~110</b><span>Klubi ja peopaika</span></div>
-      <div class="num"><b>35</b><span>Aastat</span></div>
+      <div class="num"><b>1100+</b><span><span class="et">Eesti DJ-d ja artistid</span><span class="en" lang="en">Estonian DJs and artists</span></span></div>
+      <div class="num"><b>186</b><span><span class="et">Peosarja ja festivali</span><span class="en" lang="en">Party series and festivals</span></span></div>
+      <div class="num"><b>112</b><span><span class="et">Klubi ja peopaika</span><span class="en" lang="en">Clubs and venues</span></span></div>
+      <div class="num"><b>35</b><span><span class="et">Aastat</span><span class="en" lang="en">Years</span></span></div>
     </div>
-    <p class="note">Nimekirjad on kogutud alates 2019. Need on poolikud ja vajavad skene abi: kuupäevad, line-upid, korraldajad ja fotod.</p>
+
+    <div class="vault">
+      <div>
+        <h3><span class="et">Peosarjad ja festivalid</span><span class="en" lang="en">Party series and festivals</span> <small>186</small></h3>
+        <ul class="chips"><li>5th Element</li><li>Afterlife</li><li>Airport Jam</li><li>Angry kids go pop</li><li>Apareiv</li><li>Atmosphere</li><li>AUX</li><li>BÄM</li><li>Bashment</li><li>Bassiõhtu</li><li>Beach Grind</li><li>Beats From The Vault</li><li>BetaBubble</li><li>Bianca</li><li>Bling</li><li>Body Machine Body</li><li>Bounce</li><li>Club Felicity</li><li>Club Unlimited</li><li>Diletantide Avangard</li><li>Doublestrugle</li><li>Dubshack</li><li>Dzungel</li><li>East-West</li><li>ecletica</li><li>Ennuratas</li><li>Entroopia</li><li>Equinox in wonderland</li><li>Fine Art Expo</li><li>FLEX</li><li>Flowers</li><li>FÖPP</li><li>Freedom Parade</li><li>Galaktikate vaheline Rännak</li><li>Get Fucked!</li><li>GG-Tallinn</li></ul><details class="more"><summary><span class="et">Näita veel 150</span><span class="en" lang="en">Show 150 more</span></summary><ul class="chips"><li>Goose is Loose</li><li>Gram Of Fun</li><li>Grind</li><li>Guilty Pleasure</li><li>Gummy Beats</li><li>Gütteöö</li><li>GVO</li><li>Haamer</li><li>Haigla Pidu</li><li>Hard Nation</li><li>Hausfunction</li><li>Haustrap</li><li>Helind</li><li>Hi-Fi Soudsystem</li><li>Hirmofaktor</li><li>HOOP</li><li>Hotell Salvador</li><li>HUH</li><li>Hump</li><li>I Land Sound</li><li>I Love this City</li><li>Infinitiiv</li><li>Innerspace Disco</li><li>Intsikurmu</li><li>ISOLA</li><li>JÄCK</li><li>Junglebells</li><li>Kalana Saund</li><li>Katel</li><li>Kelder</li><li>Kirik</li><li>Klitter Jugend</li><li>Kosmosepuhvet</li><li>KÕU</li><li>KTRL</li><li>Kukemuru ambient</li><li>KultuuriTolm</li><li>Kuru Blir</li><li>Küte</li><li>Labürint</li><li>Ladies Night</li><li>Lightning</li><li>LIIN</li><li>Love Pony</li><li>LUTT</li><li>Mägede Hääl</li><li>Majamasin</li><li>Manatargaq</li><li>Manatark</li><li>Masinaruum</li><li>Metsa Reiv</li><li>Mindfunk</li><li>MÜRA</li><li>MÜRK</li><li>Must Mesi</li><li>Mutant Disco</li><li>Naastja riist</li><li>Neljapäev with lazers</li><li>Nu Breed</li><li>Offkilter</li><li>Öömaja</li><li>ÖÖTÖÖ</li><li>Ou Snäp!</li><li>Patareiv</li><li>Lift</li><li>Peovool</li><li>Pirate Station</li><li>plänet elva</li><li>Plektrum</li><li>Pööripäev</li><li>Project Human</li><li>Project Mayhem</li><li>Psydja</li><li>Psykkel</li><li>Pühajärve beachparty</li><li>Quantum Bass</li><li>Random</li><li>Raverannap</li><li>RAWEST</li><li>Robotaanika Park</li><li>rütmika</li><li>Ruum</li><li>Saaremaa rannapidu</li><li>Schilling</li><li>Search of sounds</li><li>Serious Snake</li><li>Sin City</li><li>Sounds of Aliens</li><li>Stalker Festival</li><li>Stereo ÖÖ</li><li>Still Out</li><li>Subfare 2008</li><li>Sundance Music Festival</li><li>Sünk</li><li>Sünkretism</li><li>SupaPyx soundsystem</li><li>Supatek</li><li>Sweet Spot</li><li>Tallinn Express</li><li>Tartu Massive</li><li>Tech and Body</li><li>Techno ist Liebe</li><li>Technopraxis</li><li>Tehnofoobia</li><li>Tehnotasand</li><li>The Baltic Scene</li><li>The Dark Side of The Moon</li><li>The Goodbrithers</li><li>Therapy Sessions</li><li>TIKS</li><li>Tjuun IN</li><li>TMW</li><li>Trance Deliverance</li><li>Trance Formation</li><li>Trapment</li><li>tre.ee peod</li><li>Tümmisaun</li><li>Tunnel</li><li>UDJA</li><li>Välk</li><li>Variant Soul (98)</li><li>Vibe</li><li>Vilsandi Trance</li><li>Weekend Festival</li><li>Winter Grind</li><li>Zen Vibe</li><li>Zenni ja tagasi</li><li>Lights out leggings on.</li><li>In:Sector</li><li>Technoloogia</li><li>Bängers and Mash</li><li>Estonian Funk Embassy</li><li>Osoon</li><li>Surutis</li><li>Sublime</li><li>PingBang</li><li>Together</li><li>3NURK</li><li>Radar</li><li>KeldriKaja</li><li>Leyal&#x27;Nite</li><li>BrainFukk</li><li>Propa esitleb:</li><li>Märul</li><li>NeoCide</li><li>Made In Estonia</li><li>Bassimissa</li><li>Helide Mets</li><li>Elevation</li><li>Supernatural</li></ul></details>
+      </div>
+      <div>
+        <h3><span class="et">Klubid ja peopaigad</span><span class="en" lang="en">Clubs and venues</span> <small>112</small></h3>
+        <ul class="chips"><li>Angel</li><li>Art Cafe</li><li>Asum</li><li>Atlantis</li><li>Balou</li><li>Bel Air (97)</li><li>BonBon</li><li>Juuksur</li><li>ETK Tartu</li><li>Cafe VS</li><li>Club Illusion</li><li>Club Tallinn</li><li>Laev</li><li>Club Voodoo (pärnu)</li><li>Depeche Mode Baar</li><li>Marat</li><li>PATT</li><li>EKKM</li><li>Laine</li><li>Enter (99)</li><li>From Dusk Till Down</li><li>Helikopter</li><li>Piidivabrik</li><li>Katlamaja</li><li>Ibiza</li><li>Arhiiv</li><li>UIM</li><li>Blink Blonk</li><li>ETK</li><li>Kellele ei meeldiks johnny depp?</li><li>Kohvik Moskva</li><li>Kino Rubiin (viljandi)</li><li>Klubi 911</li><li>klubi korter</li><li>Klubi Patt</li><li>Klubi Varjend</li></ul><details class="more"><summary><span class="et">Näita veel 76</span><span class="en" lang="en">Show 76 more</span></summary><ul class="chips"><li>Kolm</li><li>Kultuurikatel</li><li>Kultuuriklubi Kelm</li><li>Lekker</li><li>Love Sex Money</li><li>Maffia (marta)</li><li>MIM Stuudio</li><li>Nightman</li><li>Patarei Vangla</li><li>Peatus</li><li>Piraat</li><li>Aparaaditehas</li><li>Polymer</li><li>Bonnie &amp; Clyde</li><li>Prive</li><li>Protest</li><li>Snakehouse</li><li>Arena 3</li><li>Suhkrumoll</li><li>Spirit</li><li>Kontakt</li><li>Stendingu maja</li><li>Stereo</li><li>Studio</li><li>Sveta Baar</li><li>Telliskivi Penthouse</li><li>Heina</li><li>Partei</li><li>Terrarium</li><li>Ulme</li><li>Pegasus</li><li>Genialistide Klubi, Tartu</li><li>Võitlev Sõna (pärnu mnt, sauna tn, õnnepalee)</li><li>Wimbledon</li><li>Kodu Baar</li><li>Cat House</li><li>Hoov</li><li>Levist väljas</li><li>Hetk</li><li>Kultuuriklubi Tempel</li><li>UNI</li><li>UPS</li><li>VP7</li><li>Dekoltee</li><li>Piloot</li><li>Hollywood</li><li>Club Factory</li><li>Kopli 2, Kauplus Aasia</li><li>Noku</li><li>Kivi</li><li>Club Von Überblingen</li><li>X baar</li><li>G punkt</li><li>Lucky Luke</li><li>Poseidon</li><li>Ükskõik</li><li>U3</li><li>Sinilind</li><li>Punane Maja</li><li>Kanala</li><li>Pada</li><li>Epa Klubi, Tartu</li><li>Kultuuriklatla Aed</li><li>Popular</li><li>Vabandust</li><li>Viljandi Lennukitehas</li><li>Koidu Seltsimaja</li><li>Kinomaja, Tallinn</li><li>Klubi R.I.F.F., Tallinn</li><li>Sohvabaar, Tallinn</li><li>UpUp Lounge, Estonia pst 1-3, Tallinn</li><li>Klubi Kahekesi, Haapsalu</li><li>DM Baar (Nunne 4), Tallinn</li><li>Club Central Point, Sakala 23A, Tallinn</li><li>Clun Eden Sadama 6/8, Tallinn</li><li>Restoran-Klubi MAAILM, Tartu</li></ul></details>
+      </div>
+      <div class="two">
+        <div>
+          <h3><span class="et">Eesti DJ-de indeks · näidis</span><span class="en" lang="en">Estonian DJ index · sample</span> <small>10 / 1100+</small></h3>
+          <ul class="rows"><li><b>4-got-10</b><span>Beats From The Vault / Body Machine Body / Labürint</span></li><li><b>Aivar Tõnso</b><span>Beats From The Vault / Krill / 1öö% / Abstraktsioonide ÖÖ (Tartu)</span></li><li><b>Insect</b><span>In:Sector / MedSchool / Labürint / Bassiõhtu</span></li><li><b>Kaido Kirikmäe</b><span>Abstraktsioonide ÖÖ (Tartu)</span></li><li><b>Kersten Kõrge</b><span>Ennu Ratas / FÖPP / Labürint</span></li><li><b>Madis Nestor</b><span>Labürint / Stereo ÖÖ</span></li><li><b>Nikolajev</b><span>JÄCK</span></li><li><b>Planeet</b><span>In:Sector / Bassiõhtu / TMW / Labürint</span></li><li><b>S.I.N</b><span>Bassiõhtu / In:Sector / Labürint / Sin City</span></li><li><b>Siim Nestor</b><span>Mutant Disco</span></li></ul>
+        </div>
+        <div>
+          <h3><span class="et">Välisartistid Tallinnas · kevad 2008</span><span class="en" lang="en">Visiting artists in Tallinn · spring 2008</span> <small><span class="et">näidis</span><span class="en" lang="en">sample</span></small></h3>
+          <ul class="rows"><li><b>Dub Child (UK)</b><span>Sup&#x27;rnatur&#x27;l · Lounge UpUp, Tallinn</span><time>07.03.2008</time></li><li><b>ASC (USA)</b><span>LIFT08 · Club Central Point, Tallinn</span><time>14.03.2008</time></li><li><b>Randall + Lady MC (UK)</b><span>Jus&#x27;Fine · Club Privé, Tallinn</span><time>20.03.2008</time></li><li><b>Waily (FIN)</b><span>Elevation · Club Eden, Tallinn</span><time>11.04.2008</time></li></ul>
+        </div>
+      </div>
+      <div class="event">
+        <div class="label"><span class="et">Üks õhtu arhiivist</span><span class="en" lang="en">One night from the archive</span></div>
+        <h4>LIFT 04</h4>
+        <div class="meta">16.11.2007 · Club Central Point, Sakala 23A, Tallinn · <span class="et">Peosari LIFT, 2007–2011</span><span class="en" lang="en">LIFT party series, 2007–2011</span></div>
+        <div class="tablewrap"><table><tr><td><b>Resound</b></td><td>Warm Communications / Covert Operations</td><td>FIN</td><td>D&#x27;n&#x27;B</td></tr><tr><td><b>DJ Brain + VXN</b></td><td>Bio.Codes</td><td>LV</td><td>D&#x27;n&#x27;B</td></tr><tr><td><b>Mark Slavin</b></td><td>Midnight Sun Rec / Energy FM / RTOD</td><td>EE</td><td>D&#x27;n&#x27;B</td></tr><tr><td><b>Takomo</b></td><td>Pitch Black / Urban Graffiti</td><td>FIN</td><td>Dubstep</td></tr><tr><td><b>Itok Element</b></td><td>Sectordub</td><td>EE</td><td>Dubstep</td></tr><tr><td><b>Slin</b></td><td>CMS Turntablism</td><td>EE</td><td>Dubstep</td></tr></table></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px"><span class="et">Kogutud alates 2019. Puudu on kuupäevi, line-upe, korraldajaid ja fotosid. Leidsid vea? Arhiiv avaneb parandusteks.</span><span class="en" lang="en">Collected since 2019. Dates, line-ups, organisers and photos are missing. Spotted a mistake? The archive will open for corrections.</span></p>
   </div></section>
 
   <section id="raamat"><div class="wrap">
     <div class="head">
-      <div class="label">Raamatu ülesehitus</div>
-      <h2>Õhtust hommikuni.</h2>
+      <div class="label"><span class="et">Raamatu ülesehitus</span><span class="en" lang="en">Inside the book</span></div>
+      <h2><span class="et">Õhtust hommikuni.</span><span class="en" lang="en">From dusk till dawn.</span></h2>
     </div>
     <ol class="steps">
-      <li><b>Sissejuhatus</b><span>Kust Eesti elektrooniline muusika tuli, mis teeb siinse skene eriliseks ja kus ollakse täna.</span></li>
-      <li><b>Peosarjad</b><span>Ajalises järjekorras. Iga korraldaja saab portree ja lehe enda tekstiga.</span></li>
-      <li><b>Kümnendid</b><span>Iga kümnendi kokkuvõte: olulisemad õhtud, artistid, klubid, veebid ja plaadipoed.</span></li>
-      <li><b>Flaierid</b><span>Kogutud flaierid läbi aegade, ajalises järjekorras.</span></li>
-      <li><b>Peopaigad</b><span>Klubid, punkrid, lennuväljad ja tehased. Fotod ja mälestused.</span></li>
-      <li><b>Erakogud</b><span>Fotod, mida pole kunagi avaldatud.</span></li>
-      <li><b>Indeksid</b><span>Eesti ja välismaa DJ-d tähestikulises järjekorras, iga nime juures õhtud ja kuupäevad.</span></li>
-      <li class="end"><b>Autogrammid</b><span>Tühjad lehed lõpus. Too raamat peole ja lase DJ-l alla kirjutada.</span></li>
+      <li><b><span class="et">Sissejuhatus</span><span class="en" lang="en">Introduction</span></b><span><span class="et">Kust Eesti elektrooniline muusika tuli, mis teeb siinse skene eriliseks ja kus ollakse täna.</span><span class="en" lang="en">Where Estonian electronic music came from, what makes the scene here different and where it stands today.</span></span></li>
+      <li><b><span class="et">Peosarjad</span><span class="en" lang="en">Party series</span></b><span><span class="et">Ajalises järjekorras. Iga korraldaja saab portree ja lehe enda tekstiga.</span><span class="en" lang="en">In order of time. Each promoter gets a portrait and a page in their own words.</span></span></li>
+      <li><b><span class="et">Kümnendid</span><span class="en" lang="en">Decades</span></b><span><span class="et">Iga kümnendi kokkuvõte: olulisemad õhtud, artistid, klubid, veebid ja plaadipoed.</span><span class="en" lang="en">A summary of each decade: the key nights, artists, clubs, websites and record shops.</span></span></li>
+      <li><b><span class="et">Flaierid</span><span class="en" lang="en">Flyers</span></b><span><span class="et">Kogutud flaierid läbi aegade, ajalises järjekorras.</span><span class="en" lang="en">Flyers collected across the years, in order.</span></span></li>
+      <li><b><span class="et">Peopaigad</span><span class="en" lang="en">Venues</span></b><span><span class="et">Klubid, punkrid, lennuväljad ja tehased. Fotod ja mälestused.</span><span class="en" lang="en">Clubs, bunkers, airfields and factories. Photos and memories.</span></span></li>
+      <li><b><span class="et">Erakogud</span><span class="en" lang="en">Private collections</span></b><span><span class="et">Fotod, mida pole kunagi avaldatud.</span><span class="en" lang="en">Photos that have never been published.</span></span></li>
+      <li><b><span class="et">Indeksid</span><span class="en" lang="en">Indexes</span></b><span><span class="et">Eesti ja välismaa DJ-d tähestikulises järjekorras, iga nime juures õhtud ja kuupäevad.</span><span class="en" lang="en">Estonian and visiting DJs in alphabetical order, with nights and dates next to each name.</span></span></li>
+      <li class="end"><b><span class="et">Autogrammid</span><span class="en" lang="en">Autographs</span></b><span><span class="et">Tühjad lehed lõpus. Too raamat peole ja lase DJ-l alla kirjutada.</span><span class="en" lang="en">Blank pages at the back. Bring the book to a party and get the DJ to sign it.</span></span></li>
     </ol>
   </div></section>
 
   <section id="plaan"><div class="wrap">
     <div class="head">
-      <div class="label">Plaan</div>
-      <h2>Teekond 2028-sse.</h2>
-      <p>Ettepanek. Ajad ja rollid lepitakse tiimiga kokku.</p>
+      <div class="label"><span class="et">Plaan</span><span class="en" lang="en">The plan</span></div>
+      <h2><span class="et">Teekond 2028-sse.</span><span class="en" lang="en">The road to 2028.</span></h2>
+      <p><span class="et">Ettepanek. Ajad ja rollid lepitakse tiimiga kokku.</span><span class="en" lang="en">A proposal. Timing and roles will be agreed with the team.</span></p>
     </div>
     <ol class="steps">
-      <li><b>Tiim ja kokkulepped</b><span>Rollid, autorid ja õigused kirja enne, kui töö algab.</span></li>
-      <li><b>Rahastus</b><span>Kultuurkapital, partnerid ja ühisrahastus.</span></li>
-      <li><b>Arhiiv avaneb</b><span>Kogumine ja intervjuud. Skene täiendab nimekirju.</span></li>
-      <li><b>Kirjutamine ja kujundus</b><span>Tekstid, pildivalik, õigused ja küljendus.</span></li>
-      <li class="end"><b>2028 · Ilmumine</b><span>Raamat, kogumik ja launch-õhtu.</span></li>
+      <li><b><span class="et">Tiim ja kokkulepped</span><span class="en" lang="en">Team and agreements</span></b><span><span class="et">Rollid, autorid ja õigused kirja enne, kui töö algab.</span><span class="en" lang="en">Roles, authors and rights in writing before the work starts.</span></span></li>
+      <li><b><span class="et">Rahastus</span><span class="en" lang="en">Funding</span></b><span><span class="et">Kultuurkapital, partnerid ja ühisrahastus.</span><span class="en" lang="en">The Cultural Endowment, partners and crowdfunding.</span></span></li>
+      <li><b><span class="et">Arhiiv avaneb</span><span class="en" lang="en">The archive opens</span></b><span><span class="et">Kogumine ja intervjuud. Skene täiendab nimekirju.</span><span class="en" lang="en">Collecting and interviews. The scene fills in the lists.</span></span></li>
+      <li><b><span class="et">Kirjutamine ja kujundus</span><span class="en" lang="en">Writing and design</span></b><span><span class="et">Tekstid, pildivalik, õigused ja küljendus.</span><span class="en" lang="en">Texts, picture selection, rights and layout.</span></span></li>
+      <li class="end"><b><span class="et">2028 · Ilmumine</span><span class="en" lang="en">2028 · Release</span></b><span><span class="et">Raamat, kogumik ja launch-õhtu.</span><span class="en" lang="en">The book, the compilation and the launch night.</span></span></li>
     </ol>
   </div></section>
 
   <section id="arhiiv" class="call"><div class="wrap">
     <div class="head">
-      <div class="label">Sul on kastis flaiereid?</div>
-      <h2>Ära viska midagi ära.</h2>
-      <p>Kui arhiiv avaneb, saad oma materjali üles laadida. Hoia seni alles:</p>
+      <div class="label"><span class="et">Sul on kastis flaiereid?</span><span class="en" lang="en">Got flyers in a box?</span></div>
+      <h2><span class="et">Ära viska midagi ära.</span><span class="en" lang="en">Don't throw anything away.</span></h2>
+      <p><span class="et">Kui arhiiv avaneb, saad oma materjali üles laadida. Hoia seni alles:</span><span class="en" lang="en">When the archive opens, you can upload your material. Until then, keep:</span></p>
     </div>
     <ul>
-      <li>flaierid ja plakatid</li>
-      <li>fotod ja videod pidudelt</li>
-      <li>mixtape'id ja salvestised</li>
-      <li>lood, mida keegi teine ei tea</li>
+      <li><span class="et">flaierid ja plakatid</span><span class="en" lang="en">flyers and posters</span></li>
+      <li><span class="et">fotod ja videod pidudelt</span><span class="en" lang="en">photos and videos from parties</span></li>
+      <li><span class="et">mixtape'id ja salvestised</span><span class="en" lang="en">mixtapes and recordings</span></li>
+      <li><span class="et">lood, mida keegi teine ei tea</span><span class="en" lang="en">stories nobody else knows</span></li>
     </ul>
-    <p class="note" style="color:#B8B4AA;margin-top:18px">Iga pilt ja tekst ilmub ainult autori loal ja tema nimega.</p>
+    <p class="note" style="color:#B8B4AA;margin-top:18px"><span class="et">Iga pilt ja tekst ilmub ainult autori loal ja tema nimega.</span><span class="en" lang="en">Every picture and text appears only with its author's permission and under their name.</span></p>
   </div></section>
 </main>
 
@@ -231,5 +293,21 @@ footer a{color:inherit}
   <a href="../">Unleashed · In service of art</a>
 </div></footer>
 
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll(".langs button");
+  var titles={et:"35Y · Eesti elektrooniline muusika 1993–2028",en:"35Y · Estonian electronic music 1993–2028"};
+  function set(l){
+    root.setAttribute("data-lang",l); root.lang=l; document.title=titles[l];
+    btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===l))});
+    try{localStorage.setItem("35y-lang",l)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
+  var q=new URLSearchParams(location.search).get("lang"), saved=null;
+  try{saved=localStorage.getItem("35y-lang")}catch(e){}
+  var l=q||saved||((navigator.language||"").toLowerCase().indexOf("et")===0?"et":"en");
+  set(l==="en"?"en":"et");
+})();
+</script>
 </body>
 </html>
