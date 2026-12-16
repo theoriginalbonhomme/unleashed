@@ -44,6 +44,7 @@ const cleanTitle = (name) => {
   const place = placeFrom(title);
   title = title.replace(/@.*$/, "");
   title = title.replace(/\b\d{1,2}\.\d{1,2}(\.\d{2,4})?\b/g, "").replace(/\d{6}$/, "").replace(/\s{2,}/g, " ").trim();
+  title = title.replace(/[\s·|-]+$/u, "").trim();
   title = title.charAt(0).toUpperCase() + title.slice(1);
   return place ? `${title} @ ${place}` : title;
 };
