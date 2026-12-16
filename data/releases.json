@@ -1,7 +1,26 @@
 [
   {
+    "id": "fakorund-interface-002-16-12-26",
+    "title": "FAKORUND · INTERFACE 002",
+    "artists": [
+      "bonhomme"
+    ],
+    "alias": "",
+    "type": "DJ mix",
+    "date": "2026-12-16",
+    "length": "49:02",
+    "bpm": "",
+    "genre": "Groove techno",
+    "url": "https://www.mixcloud.com/theoriginalbonhomme/fakorund-interface-002-161226/",
+    "download": "",
+    "tracklist": "tracklists/fakorund-interface-002.html",
+    "original_lost": false,
+    "mood": "",
+    "place": ""
+  },
+  {
     "id": "groove-techno-interface-001-15-12-26",
-    "title": "GROOVE TECHNO · INTERFACE 001 ·",
+    "title": "GROOVE TECHNO · INTERFACE 001",
     "artists": [
       "bonhomme"
     ],
@@ -19,7 +38,7 @@
   },
   {
     "id": "lumi13-interface-000-14-12-26",
-    "title": "LUMI13 · INTERFACE 000 ·",
+    "title": "LUMI13 · INTERFACE 000",
     "artists": [
       "bonhomme"
     ],

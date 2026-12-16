@@ -55,6 +55,7 @@ export const copy = {
     close: "Close",
     open: "Open",
     fullTrack: "Full track",
+    tracklist: "Tracklist",
     preview: "Preview",
     audioUnsupported: "Your browser does not support audio playback.",
     download: "Download",

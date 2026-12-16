@@ -50,6 +50,7 @@ type Release = {
   url?: string;
   audio?: string;
   download?: string;
+  tracklist?: string;
   original_lost?: boolean;
   mood?: string;
   place?: string;
@@ -608,6 +609,7 @@ function releaseRow(release: Release, showArtists = true): string {
   return `<div class="rel" id="r-${escapeHtml(release.id)}"><div class="t">${escapeHtml(release.title)}</div>${release.description ? `<p class="description">${escapeHtml(release.description)}</p>` : ""}<div class="acts">
     ${canPlay ? `<button class="btn solid" data-play="${escapeHtml(release.id)}">${escapeHtml(copy.library.play)}</button>` : ""}
     ${url ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(audioUrl ? copy.library.fullTrack : copy.library.open)}</a>` : ""}
+    ${release.tracklist && /^tracklists\/[a-z0-9][a-z0-9._-]*\.html$/.test(release.tracklist) ? `<a class="btn" href="${escapeHtml(`${import.meta.env.BASE_URL}${release.tracklist}`)}" target="_blank" rel="noopener">${escapeHtml(copy.library.tracklist)}</a>` : ""}
     ${download ? `<button class="btn uv" data-give="${escapeHtml(release.id)}">${escapeHtml(audioUrl ? copy.library.downloadPreview : copy.library.download)}</button>` : `<span class="btn ghost" title="${escapeHtml(release.original_lost ? copy.library.originalGone : copy.library.noDownload)}">${escapeHtml(copy.library.streamOnly)}</span>`}
   </div><div class="m">${metadata}</div><div class="slot"></div></div>`;
 }
