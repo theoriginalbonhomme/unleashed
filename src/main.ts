@@ -423,8 +423,11 @@ function initialiseShell(): void {
     footerLinks.setAttribute("aria-label", copy.brand.footerLabel);
     const footerLabels: Record<string, string> = {
       bonhomme: copy.brand.footerBonhomme,
-      publishing: copy.brand.footerPublishing,
+      channel: copy.brand.footerChannel,
+      library: copy.brand.footerLibrary,
+      mixcloud: copy.brand.footerMixcloud,
       platform: copy.brand.footerPlatform,
+      rhyme: copy.brand.footerRhyme,
       cofounder: copy.brand.footerCofounder,
       ass: copy.brand.footerAss,
     };
