@@ -1,10 +1,12 @@
-// Adds new Mixcloud uploads to data/releases.json.
-// Existing entries are never changed, so hand edits stay safe.
+// Adds new Mixcloud uploads to data/releases.json, and removes mixes that were deleted on Mixcloud.
+// Existing entries are never changed, so hand edits stay safe. An entry is only removed when
+// Mixcloud answers 404 for its own address (a hidden or unlisted upload is kept).
 // Usage: node scripts/sync-mixcloud.mjs [--fixture path/to/api-response.json]
 
 import { readFile, writeFile } from "node:fs/promises";
 
 const RELEASES = new URL("../data/releases.json", import.meta.url);
+const PLAYLISTS = new URL("../data/playlists.json", import.meta.url);
 const ARTISTS = new URL("../data/artists.json", import.meta.url);
 const OWNER_SLUG = "bonhomme";
 
@@ -69,6 +71,14 @@ async function fetchCloudcasts(user, fixture) {
   return all;
 }
 
+// True only when Mixcloud says the upload no longer exists.
+async function deletedOnMixcloud(url, user) {
+  const path = String(url).match(/mixcloud\.com\/([^/?#]+)\/([^/?#]+)/i);
+  if (!path || path[1].toLowerCase() !== user.toLowerCase()) return false;
+  const response = await fetch(`https://api.mixcloud.com/${path[1]}/${path[2]}/`, { headers: { accept: "application/json" } });
+  return response.status === 404;
+}
+
 async function main() {
   const fixtureIndex = process.argv.indexOf("--fixture");
   const fixture = fixtureIndex > -1 ? process.argv[fixtureIndex + 1] : "";
@@ -104,14 +114,45 @@ async function main() {
     });
   }
 
-  if (!added.length) {
-    console.log(`No new uploads on mixcloud.com/${user} (${cloudcasts.length} checked).`);
+  // Mixes on this Mixcloud account that are no longer listed: remove them if Mixcloud confirms they are gone.
+  const removed = [];
+  if (!fixture) {
+    for (const release of releases) {
+      if (release.type !== "DJ mix" || knownListed(release.url, cloudcasts)) continue;
+      if (await deletedOnMixcloud(release.url, user)) removed.push(release);
+    }
+  }
+
+  if (!added.length && !removed.length) {
+    console.log(`No changes on mixcloud.com/${user} (${cloudcasts.length} checked).`);
     return;
   }
-  const merged = [...added, ...releases].sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+  const removedIds = new Set(removed.map((release) => release.id));
+  const merged = [...added, ...releases.filter((release) => !removedIds.has(release.id))]
+    .sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   await writeFile(RELEASES, `${JSON.stringify(merged, null, 2)}\n`);
-  console.log(`Added ${added.length} new upload(s):`);
-  added.forEach((release) => console.log(`- ${release.date} ${release.title}`));
+
+  if (removedIds.size) {
+    const playlists = JSON.parse(await readFile(PLAYLISTS, "utf8"));
+    const kept = playlists
+      .map((playlist) => ({ ...playlist, items: (playlist.items ?? []).filter((id) => !removedIds.has(id)) }))
+      .filter((playlist) => playlist.items.length);
+    await writeFile(PLAYLISTS, `${JSON.stringify(kept, null, 2)}\n`);
+  }
+
+  if (added.length) {
+    console.log(`Added ${added.length} new upload(s):`);
+    added.forEach((release) => console.log(`- ${release.date} ${release.title}`));
+  }
+  if (removed.length) {
+    console.log(`Removed ${removed.length} mix(es) deleted on Mixcloud:`);
+    removed.forEach((release) => console.log(`- ${release.date} ${release.title}`));
+  }
+}
+
+function knownListed(url, cloudcasts) {
+  const target = normalise(url);
+  return cloudcasts.some((cast) => normalise(cast.url) === target);
 }
 
 main().catch((error) => {
