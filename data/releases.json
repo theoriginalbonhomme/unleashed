@@ -90,42 +90,6 @@
     "place": "Skyhotel 12.12.26"
   },
   {
-    "id": "rickyvonmond-bh-meets-bebe-cool-dj-mix-in-entebbe",
-    "title": "Bh meets bebe cool dj mix in Entebbe",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-11-27",
-    "length": "16:07",
-    "bpm": "",
-    "genre": "Techno",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-bh-meets-bebe-cool-entebbe/",
-    "download": "",
-    "original_lost": false,
-    "mood": "",
-    "place": ""
-  },
-  {
-    "id": "rickyvonmond-technosunday251026-ntungamo",
-    "title": "Technosunday @ Ntungamo",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-10-25",
-    "length": "1:30:08",
-    "bpm": "",
-    "genre": "Techno",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-technosunday251026ntungamo/",
-    "download": "",
-    "original_lost": false,
-    "mood": "",
-    "place": "Ntungamo"
-  },
-  {
     "id": "rickyvonmond-hoissa241026-ntungamo",
     "title": "Hõissa @ Ntungamo",
     "artists": [
@@ -138,24 +102,6 @@
     "bpm": "",
     "genre": "",
     "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-h%C3%B5issa241026ntungamo/",
-    "download": "",
-    "original_lost": false,
-    "mood": "",
-    "place": "Ntungamo"
-  },
-  {
-    "id": "lucky24-unleash-231026-ntungamo",
-    "title": "Lucky24 Unleash @ Ntungamo",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-10-23",
-    "length": "",
-    "bpm": "",
-    "genre": "",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/lucky24unleashntungamo231026/",
     "download": "",
     "original_lost": false,
     "mood": "",
@@ -187,60 +133,6 @@
     "original_lost": false,
     "mood": "",
     "place": "Buffalo Kingdom studio, near Kampala"
-  },
-  {
-    "id": "smoothsession-141026-kampala",
-    "title": "Smooth Session @ Kampala",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-10-14",
-    "length": "36:44",
-    "bpm": "",
-    "genre": "",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-smoothsession141026kampala/",
-    "download": "",
-    "original_lost": false,
-    "mood": "Chill",
-    "place": "Kampala"
-  },
-  {
-    "id": "5dance-011026-kampala",
-    "title": "5Dance @ Kampala",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-10-01",
-    "length": "1:03:30",
-    "bpm": "",
-    "genre": "",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-5dance-0110kampala/",
-    "download": "",
-    "original_lost": false,
-    "mood": "Peak time",
-    "place": "Kampala"
-  },
-  {
-    "id": "blind-random-300926-kampala",
-    "title": "Blind Random Track Mix @ Kampala",
-    "artists": [
-      "bonhomme"
-    ],
-    "alias": "",
-    "type": "DJ mix",
-    "date": "2026-09-30",
-    "length": "1:27:54",
-    "bpm": "103",
-    "genre": "",
-    "url": "https://www.mixcloud.com/theoriginalbonhomme/rickyvonmond-3009kampala-blind-random-track-mix/",
-    "download": "",
-    "original_lost": false,
-    "mood": "Warm-up",
-    "place": "Kampala"
   },
   {
     "id": "pulse",
