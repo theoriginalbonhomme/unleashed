@@ -9,6 +9,7 @@ import portraitUrl from "../img/bonhomme-portrait.svg";
 import sealUrl from "../img/bonhomme-seal.svg";
 import wordmarkUrl from "../img/bonhomme-wordmark.svg";
 import { copy } from "./copy";
+import { interfaceView, wireInterface } from "./interface";
 import "./styles.css";
 
 type Artist = {
@@ -394,7 +395,7 @@ function initialiseShell(): void {
   }
   const byline = document.querySelector<HTMLElement>("#platform-line");
   if (byline) byline.textContent = copy.brand.platform;
-  const navLabels = [copy.brand.channel, copy.about.nav, copy.brand.library, copy.brand.artists, copy.studio.nav];
+  const navLabels = [copy.brand.channel, copy.about.nav, copy.brand.library, copy.brand.artists, copy.studio.nav, copy.interface.navLabel];
   document.querySelectorAll<HTMLElement>("nav a").forEach((link, index) => {
     link.textContent = navLabels[index] ?? "";
   });
@@ -429,6 +430,7 @@ function initialiseShell(): void {
       platform: copy.brand.footerPlatform,
       rhyme: copy.brand.footerRhyme,
       cofounder: copy.brand.footerCofounder,
+      interface: copy.interface.footer,
       ass: copy.brand.footerAss,
     };
     footerLinks.querySelectorAll<HTMLAnchorElement>("a[data-foot]").forEach((link) => {
@@ -1632,11 +1634,12 @@ function routeName(): { view: string; arg: string } {
   if (route.startsWith("room-")) return { view: "room", arg: route.slice("room-".length) };
   if (route.startsWith("author-")) return { view: "author", arg: route.slice("author-".length) };
   if (route === `artist-${copy.publishing.author.slug}`) return { view: "author", arg: copy.publishing.author.slug };
+  if (route.startsWith("interface-")) return { view: "interface", arg: route.slice("interface-".length) };
   return route.startsWith("artist-")
     ? { view: "artist", arg: route.slice("artist-".length) }
     : route === "curator"
       ? { view: "join", arg: "curator" }
-      : { view: ["channel", "about", "library", "artists", "studio", "publishing", "cofounder", "collab", "join", "signin"].includes(route) ? route : "channel", arg: "" };
+      : { view: ["channel", "about", "library", "artists", "studio", "publishing", "cofounder", "interface", "collab", "join", "signin"].includes(route) ? route : "channel", arg: "" };
 }
 
 async function getLiveProfiles(): Promise<Artist[]> {
@@ -2249,10 +2252,10 @@ async function joinPage(): Promise<void> {
   });
 }
 
-type SiteSection = "publishing" | "cofounder" | "platform";
+type SiteSection = "publishing" | "cofounder" | "interface" | "platform";
 
 function setSection(section: SiteSection): void {
-  const meta = section === "publishing" ? copy.publishing : section === "cofounder" ? copy.cofounder : null;
+  const meta = section === "publishing" ? copy.publishing : section === "cofounder" ? copy.cofounder : section === "interface" ? copy.interface : null;
   document.body.dataset.section = section;
   const word = document.querySelector<HTMLElement>(".word");
   if (word) word.innerHTML = `${escapeHtml(copy.brand.titleStart)}<span>${escapeHtml(copy.brand.titleEnd)}</span>${meta ? `<b class="word-section">${escapeHtml(meta.nav)}</b>` : ""}`;
@@ -2270,7 +2273,7 @@ async function render(): Promise<void> {
   document.querySelector("#auth-callback-message")?.remove();
   const route = routeName();
   document.body.classList.toggle("invite-mode", route.view === "join" && Boolean(inviteCodeFromUrl()));
-  setSection(route.view === "publishing" || route.view === "author" ? "publishing" : route.view === "cofounder" ? "cofounder" : "platform");
+  setSection(route.view === "publishing" || route.view === "author" ? "publishing" : route.view === "cofounder" ? "cofounder" : route.view === "interface" ? "interface" : "platform");
   document.querySelectorAll<HTMLAnchorElement>("nav a").forEach((link) => {
     const target = route.view === "artist" ? "artists" : route.view === "room" ? "studio" : route.view;
     link.setAttribute("aria-current", link.getAttribute("href") === `#${target}` ? "page" : "false");
@@ -2289,6 +2292,10 @@ async function render(): Promise<void> {
       return;
     case "cofounder":
       appView.innerHTML = cofounderView();
+      return;
+    case "interface":
+      appView.innerHTML = interfaceView(route.arg, publishingEmail);
+      wireInterface(appView, publishingEmail);
       return;
     case "studio":
       appView.innerHTML = await studioView();
