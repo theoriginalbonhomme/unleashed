@@ -2294,7 +2294,7 @@ async function render(): Promise<void> {
       appView.innerHTML = cofounderView();
       return;
     case "interface":
-      appView.innerHTML = interfaceView(route.arg, publishingEmail);
+      appView.innerHTML = interfaceView(route.arg, publishingEmail, releases.filter((release) => release.tracklist && /interface/i.test(release.title)), embed);
       wireInterface(appView, publishingEmail);
       return;
     case "studio":

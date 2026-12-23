@@ -6,6 +6,7 @@ import heroUrl from "../img/interface/hero.webp";
 import logoUrl from "../img/interface/logo-light.svg";
 import partiesUrl from "../img/interface/parties.webp";
 import phoneUrl from "../img/interface/phone.webp";
+import modelUrl from "../img/interface/model.webp";
 import roadUrl from "../img/interface/road.webp";
 import studioUrl from "../img/interface/studio.webp";
 import { copy } from "./copy";
@@ -51,7 +52,35 @@ function segmentMarkup(slug: string, contactEmail: string): string {
     </div>`;
 }
 
-export function interfaceView(slug: string, contactEmail: string): string {
+export type InterfaceMix = { title: string; date?: string; length?: string; url?: string; tracklist?: string };
+
+// The order of the versions inside public/interface/3d/index.html.
+const modelIndex = (slug: string): number => Math.max(0, c.segments.findIndex((segment) => segment.slug === slug));
+
+function videosMarkup(): string {
+  if (!c.videos.length) return "";
+  return `<section class="if-played">
+      <h3>${escapeHtml(c.videosTitle)}</h3>
+      <p>${escapeHtml(c.videosText)}</p>
+      <div class="if-videos">${c.videos.map((video) => `<figure><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}" title="${escapeHtml(video.title)}" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>${escapeHtml(video.title)}</figcaption></figure>`).join("")}</div>
+    </section>`;
+}
+
+function mixesMarkup(mixes: InterfaceMix[], embed: (url: string) => string): string {
+  if (!mixes.length) return "";
+  return `<section class="if-played" id="if-mixes">
+      <h3>${escapeHtml(c.mixesTitle)}</h3>
+      <p>${escapeHtml(c.mixesText)}</p>
+      <div class="if-mixes">${mixes.map((mix) => `<article>
+        <h4>${escapeHtml(mix.title)}</h4>
+        <p class="note">${escapeHtml([mix.date, mix.length].filter(Boolean).join(", "))}</p>
+        ${embed(mix.url ?? "").replace("<iframe ", '<iframe loading="lazy" ')}
+        <p class="links"><a class="btn uv" href="${escapeHtml(import.meta.env.BASE_URL + (mix.tracklist ?? ""))}">${escapeHtml(c.mixTracklist)}</a><a class="btn" href="${escapeHtml(mix.url ?? "")}" target="_blank" rel="noopener">${escapeHtml(c.mixListen)}</a></p>
+      </article>`).join("")}</div>
+    </section>`;
+}
+
+export function interfaceView(slug: string, contactEmail: string, mixes: InterfaceMix[], embed: (url: string) => string): string {
   const chosen = segmentFor(slug) ?? c.segments[0];
   const linked = Boolean(segmentFor(slug));
   const tracklists = `${import.meta.env.BASE_URL}tracklists/`;
@@ -84,6 +113,17 @@ export function interfaceView(slug: string, contactEmail: string): string {
         `<label><input type="radio" name="if-segment" value="${escapeHtml(segment.slug)}"${segment === chosen ? " checked" : ""}><span>${escapeHtml(segment.choice)}</span></label>`).join("")}</fieldset>
       <div class="if-segment" aria-live="polite">${segmentMarkup(chosen.slug, contactEmail)}</div>
       <p class="note">${escapeHtml(c.setNote)}</p>
+      <div class="if-model">
+        <div class="if-copy">
+          <h3>${escapeHtml(c.modelTitle)}</h3>
+          <p>${escapeHtml(c.modelText)}</p>
+        </div>
+        <div class="if-stage">
+          <img src="${escapeHtml(modelUrl)}" width="1600" height="900" loading="lazy" alt="${escapeHtml(c.modelImageAlt)}">
+          <button class="btn uv" type="button" data-if-model>${escapeHtml(c.modelButton)}</button>
+        </div>
+        <p class="note">${escapeHtml(c.modelSize)}. <a href="${escapeHtml(import.meta.env.BASE_URL)}interface/3d/" target="_blank" rel="noopener">${escapeHtml(c.modelFull)}</a></p>
+      </div>
     </section>
 
     <section class="if-feel if-dark">
@@ -99,16 +139,20 @@ export function interfaceView(slug: string, contactEmail: string): string {
       <div class="if-copy">
         <h3>${escapeHtml(c.softTitle)}</h3>
         <p>${escapeHtml(c.softText)}</p>
-        <p class="links"><a class="btn" href="#channel">${escapeHtml(c.softHear)}</a><a class="btn" href="${escapeHtml(tracklists)}tunnik-interface-009.html">${escapeHtml(c.softTracklist)}</a></p>
       </div>
       <figure><img src="${escapeHtml(tracklists)}bonhomme-interface-2-4.jpg" width="1800" height="1130" loading="lazy" alt="${escapeHtml(c.softImageAlt)}"><figcaption class="note">${escapeHtml(c.softCaption)}</figcaption></figure>
     </section>
 
+    ${videosMarkup()}
+    ${mixesMarkup(mixes, embed)}
+
     <section class="if-guest">
-      <img src="${escapeHtml(phoneUrl)}" width="760" height="1645" loading="lazy" alt="${escapeHtml(c.guestImageAlt)}">
+      <figure><img src="${escapeHtml(phoneUrl)}" width="760" height="1645" loading="lazy" alt="${escapeHtml(c.guestImageAlt)}"><figcaption class="note">${escapeHtml(c.guestCaption)}</figcaption></figure>
       <div class="if-copy">
         <h3>${escapeHtml(c.guestTitle)}</h3>
         <p>${escapeHtml(c.guestText)}</p>
+        <ol class="if-steps">${c.guestSteps.map((step) => `<li><b>${escapeHtml(step.what)}</b><span>${escapeHtml(step.text)}</span></li>`).join("")}</ol>
+        <p>${escapeHtml(c.guestEnd)}</p>
         <p class="note">${escapeHtml(c.guestNote)}</p>
       </div>
     </section>
@@ -145,10 +189,17 @@ export function interfaceView(slug: string, contactEmail: string): string {
 export function wireInterface(view: HTMLElement, contactEmail: string): void {
   const segment = view.querySelector<HTMLElement>(".if-segment");
   if (!segment) return;
+  const chosen = (): string => view.querySelector<HTMLInputElement>('input[name="if-segment"]:checked')?.value ?? "";
+  const stage = view.querySelector<HTMLElement>(".if-stage");
+  stage?.querySelector("[data-if-model]")?.addEventListener("click", () => {
+    stage.innerHTML = `<iframe src="${escapeHtml(import.meta.env.BASE_URL)}interface/3d/?embed#${modelIndex(chosen())}" title="${escapeHtml(c.modelFrame)}"></iframe>`;
+    stage.querySelector("iframe")?.focus();
+  });
   view.querySelectorAll<HTMLInputElement>('input[name="if-segment"]').forEach((choice) => {
     choice.addEventListener("change", () => {
       segment.innerHTML = segmentMarkup(choice.value, contactEmail);
       history.replaceState(null, "", `#interface-${choice.value}`);
+      stage?.querySelector("iframe")?.contentWindow?.postMessage({ model: modelIndex(choice.value) }, window.location.origin);
     });
   });
   if (view.querySelector("[data-linked]")) {
