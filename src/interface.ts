@@ -13,6 +13,16 @@ import studioUrl from "../img/interface/studio.webp";
 import wordUrl from "../img/interface/word-dark.svg";
 import { copy } from "./copy";
 
+export type InterfaceListRow = {
+  id: string;
+  email: string;
+  plays: string;
+  plays_on: string;
+  created_at: string;
+};
+
+type ListEntry = Pick<InterfaceListRow, "email" | "plays" | "plays_on">;
+
 const c = copy.interface;
 const segmentImages: Record<string, string> = {
   studio: studioUrl,
@@ -36,9 +46,6 @@ const listItems = (items: readonly string[]): string => items.map((item) => `<li
 
 const segmentFor = (slug: string) => c.segments.find((segment) => segment.slug === slug);
 
-const mailto = (email: string, about = ""): string =>
-  `mailto:${email}?subject=${encodeURIComponent(about ? `${c.contactSubject}: ${about}` : c.contactSubject)}`;
-
 /** One word of a title under yellow marker. */
 const marked = (title: string, word: string): string => escapeHtml(title).replace(escapeHtml(word), `<mark>${escapeHtml(word)}</mark>`);
 
@@ -57,10 +64,7 @@ function trackMarkup(): string {
   return `<div class="if-track" aria-hidden="true">${wave}<div class="if-played-part">${wave}</div><i></i></div>`;
 }
 
-const contactButton = (email: string, about = ""): string =>
-  `<a class="btn uv" href="${escapeHtml(mailto(email, about))}">${escapeHtml(c.contact)}</a>`;
-
-function segmentMarkup(slug: string, contactEmail: string): string {
+function segmentMarkup(slug: string): string {
   const segment = segmentFor(slug) ?? c.segments[0];
   return `<img src="${escapeHtml(segmentImages[segment.slug])}" alt="${escapeHtml(segment.alt)}">
     <div class="if-segment-copy">
@@ -68,7 +72,7 @@ function segmentMarkup(slug: string, contactEmail: string): string {
       <p>${escapeHtml(segment.text)}</p>
       <h5>${escapeHtml(c.setTitle)}</h5>
       <ul class="if-set">${listItems(segment.set)}</ul>
-      ${contactButton(contactEmail, segment.choice)}
+      <button class="btn uv" type="button" data-if-join>${escapeHtml(c.join)}</button>
     </div>`;
 }
 
@@ -119,7 +123,7 @@ export function interfaceView(slug: string, contactEmail: string, mixes: Interfa
         <h2>${escapeHtml(c.heroTitle)}</h2>
         <p class="if-tape">${escapeHtml(c.heroTape)}</p>
         <p>${escapeHtml(c.heroText)}</p>
-        ${contactButton(contactEmail)}
+        <button class="btn uv" type="button" data-if-join>${escapeHtml(c.join)}</button>
       </div>
       <p class="if-status">${escapeHtml(c.heroStatus)}</p>
     </section>
@@ -140,7 +144,7 @@ export function interfaceView(slug: string, contactEmail: string, mixes: Interfa
       <p>${escapeHtml(c.pickText)}</p>
       <fieldset class="if-choices"><legend>${escapeHtml(c.pickLabel)}</legend>${c.segments.map((segment) =>
         `<label><input type="radio" name="if-segment" value="${escapeHtml(segment.slug)}"${segment === chosen ? " checked" : ""}><span>${escapeHtml(segment.choice)}</span></label>`).join("")}</fieldset>
-      <div class="if-segment" aria-live="polite">${segmentMarkup(chosen.slug, contactEmail)}</div>
+      <div class="if-segment" aria-live="polite">${segmentMarkup(chosen.slug)}</div>
       <p class="note">${escapeHtml(c.setNote)}</p>
     </section>
 
@@ -202,13 +206,27 @@ export function interfaceView(slug: string, contactEmail: string, mixes: Interfa
         <p class="note">${escapeHtml(c.planNote)}</p>
     </section>
 
-    <section class="if-write">
-      <h3>${escapeHtml(c.writeTitle)}</h3>
+    <section class="if-write if-list" id="if-list" tabindex="-1">
       <div class="if-copy">
-        <p>${escapeHtml(c.writeText)}</p>
-        ${contactButton(contactEmail)}
-        <p class="note">${escapeHtml(contactEmail)}</p>
+        <h3>${escapeHtml(c.listTitle)}</h3>
+        <p>${escapeHtml(c.listText)}</p>
       </div>
+      <form class="if-form">
+        <label for="if-plays">${escapeHtml(c.listPlays)}</label>
+        <select id="if-plays" name="plays" required>
+          <option value="">${escapeHtml(c.listPlaysEmpty)}</option>
+          ${c.segments.map((segment) => `<option value="${escapeHtml(segment.slug)}"${linked && segment === chosen ? " selected" : ""}>${escapeHtml(segment.choice)}</option>`).join("")}
+          <option value="other">${escapeHtml(c.listPlaysOther)}</option>
+        </select>
+        <label for="if-now">${escapeHtml(c.listNow)}</label>
+        <input id="if-now" name="plays_on" type="text" maxlength="200" autocomplete="off">
+        <label for="if-email">${escapeHtml(c.listEmail)}</label>
+        <input id="if-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+        <label class="if-consent"><input name="consent" type="checkbox" required> <span>${escapeHtml(c.listConsent)}</span></label>
+        <button class="btn uv" type="submit">${escapeHtml(c.join)}</button>
+        <p class="if-message" role="status"></p>
+        <p class="note">${escapeHtml(c.listPrivacy)} <a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a>.</p>
+      </form>
     </section>
 
     <section class="if-questions">
@@ -253,26 +271,81 @@ function wireTrack(page: HTMLElement): void {
   });
 }
 
-export function wireInterface(view: HTMLElement, contactEmail: string): void {
-  const segment = view.querySelector<HTMLElement>(".if-segment");
-  if (!segment) return;
+/** `save` returns an error message, or an empty string when the entry is stored. */
+export function wireInterface(view: HTMLElement, save: (entry: ListEntry) => Promise<string>): void {
   const page = view.querySelector<HTMLElement>(".if");
-  if (page) wireTrack(page);
+  const segment = page?.querySelector<HTMLElement>(".if-segment");
+  const plays = page?.querySelector<HTMLSelectElement>("#if-plays");
+  const form = page?.querySelector<HTMLFormElement>(".if-form");
+  const list = page?.querySelector<HTMLElement>("#if-list");
+  if (!page || !segment || !plays || !form || !list) return;
+  wireTrack(page);
+  const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
   const chosen = (): string => view.querySelector<HTMLInputElement>('input[name="if-segment"]:checked')?.value ?? "";
   const stage = view.querySelector<HTMLElement>(".if-stage");
   stage?.querySelector("[data-if-model]")?.addEventListener("click", () => {
     stage.innerHTML = `<iframe src="${escapeHtml(import.meta.env.BASE_URL)}interface/3d/?embed#${modelIndex(chosen())}" title="${escapeHtml(c.modelFrame)}"></iframe>`;
     stage.querySelector("iframe")?.focus();
   });
-  view.querySelectorAll<HTMLInputElement>('input[name="if-segment"]').forEach((choice) => {
+
+  page.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-if-join]")) return;
+    list.scrollIntoView({ behavior });
+    list.focus({ preventScroll: true });
+  });
+
+  page.querySelectorAll<HTMLInputElement>('input[name="if-segment"]').forEach((choice) => {
     choice.addEventListener("change", () => {
-      segment.innerHTML = segmentMarkup(choice.value, contactEmail);
+      segment.innerHTML = segmentMarkup(choice.value);
+      plays.value = choice.value;
       history.replaceState(null, "", `#interface-${choice.value}`);
       stage?.querySelector("iframe")?.contentWindow?.postMessage({ model: modelIndex(choice.value) }, window.location.origin);
     });
   });
-  if (view.querySelector("[data-linked]")) {
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    if (!values.has("consent")) return;
+    const message = form.querySelector<HTMLElement>(".if-message");
+    const submit = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    if (submit) submit.disabled = true;
+    const error = await save({
+      email: String(values.get("email") ?? "").trim().toLowerCase(),
+      plays: String(values.get("plays") ?? ""),
+      plays_on: String(values.get("plays_on") ?? "").trim(),
+    }).catch(() => c.listError);
+    if (submit) submit.disabled = false;
+    if (message) message.textContent = error || c.listThanks;
+    if (!error) form.reset();
+  });
+
+  if (page.querySelector("[data-linked]")) {
     // A shared link such as #interface-bar opens on that choice. Wait for the scroll reset on navigation.
-    window.setTimeout(() => view.querySelector("#if-pick")?.scrollIntoView(), 50);
+    window.setTimeout(() => page.querySelector("#if-pick")?.scrollIntoView(), 50);
   }
+}
+
+export function interfaceDeskMarkup(rows: InterfaceListRow[] | null): string {
+  const label = (slug: string): string => segmentFor(slug)?.choice ?? c.listPlaysOther;
+  const body = rows === null
+    ? `<p class="note">${escapeHtml(c.deskMissing)}</p>`
+    : rows.length
+      ? `<ul class="subscriber-list interface-list">${rows.map((row) => `<li><b data-email>${escapeHtml(row.email)}</b> <span class="note">${escapeHtml(label(row.plays))}${row.plays_on ? `, ${escapeHtml(row.plays_on)}` : ""}</span></li>`).join("")}</ul>`
+      : `<p class="note">${escapeHtml(c.deskEmpty)}</p>`;
+  return `<section class="stack interface-desk"><h3 class="crate"><span>${escapeHtml(c.deskHeading)}</span>${rows?.length ? `<button type="button" class="btn copy-interface-emails">${escapeHtml(c.deskCopy)}</button>` : ""}</h3>${body}<p class="interface-copy-message" role="status"></p></section>`;
+}
+
+export function wireInterfaceDesk(panel: HTMLElement): void {
+  panel.querySelector<HTMLButtonElement>(".copy-interface-emails")?.addEventListener("click", async () => {
+    const emails = [...panel.querySelectorAll(".interface-list [data-email]")].map((item) => item.textContent ?? "");
+    const message = panel.querySelector(".interface-copy-message");
+    try {
+      await navigator.clipboard.writeText(emails.join("\n"));
+      if (message) message.textContent = c.deskCopied;
+    } catch {
+      if (message) message.textContent = c.deskCopyError;
+    }
+  });
 }

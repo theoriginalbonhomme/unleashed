@@ -374,6 +374,15 @@ body[data-section="interface"] .wrap{max-width:1200px}
 .if .if-write .btn{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .if .if-write .note{color:var(--ink)}
 
+.if-list:focus{outline:none}
+.if-form{display:grid;gap:8px;min-width:0}
+.if-form>label:not(.if-consent){font-weight:600;margin-top:8px}
+.if-form input:not([type=checkbox]),.if-form select{font:400 17px var(--body);width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink)}
+.if-consent{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.if-consent input{margin:2px 0 0;width:22px;height:22px;accent-color:var(--ink);flex:none}
+.if-message:not(:empty){border-left:6px solid var(--ink);padding:6px 12px;font-weight:600}
+.if-form .note{overflow-wrap:anywhere}
+
 .if .if-questions{display:grid;gap:30px}
 .if-questions details{border-top:2px solid var(--ink)}
 .if-questions details:last-child{border-bottom:2px solid var(--ink)}
@@ -425,7 +434,8 @@ body[data-section="interface"] .wrap{max-width:1200px}
   .if-rules li{grid-template-columns:1fr 1.35fr}
   .if .if-write{gap:44px}
   .if .if-write h3{font-size:clamp(60px,9.6vw,168px);line-height:.86}
-  .if-write .if-copy{justify-self:end;width:min(480px,50%)}
+  .if .if-write{grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+  .if .if-write h3{font-size:clamp(56px,7.4vw,124px)}
   .if .if-questions{grid-template-columns:1fr 1.5fr;align-items:start}
   .if-questions h3{font-size:clamp(38px,4.6vw,72px)}
 }

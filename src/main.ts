@@ -9,7 +9,7 @@ import portraitUrl from "../img/bonhomme-portrait.svg";
 import sealUrl from "../img/bonhomme-seal.svg";
 import wordmarkUrl from "../img/bonhomme-wordmark.svg";
 import { copy } from "./copy";
-import { interfaceView, wireInterface } from "./interface";
+import { interfaceDeskMarkup, interfaceView, wireInterface, wireInterfaceDesk, type InterfaceListRow } from "./interface";
 import "./styles.css";
 
 type Artist = {
@@ -228,6 +228,12 @@ type Database = {
         Row: SubscriberRow;
         Insert: Pick<SubscriberRow, "email">;
         Update: Partial<SubscriberRow>;
+        Relationships: [];
+      };
+      interface_list: {
+        Row: InterfaceListRow;
+        Insert: Pick<InterfaceListRow, "email" | "plays" | "plays_on">;
+        Update: Partial<InterfaceListRow>;
         Relationships: [];
       };
       calls: {
@@ -2147,6 +2153,9 @@ async function joinPage(): Promise<void> {
         wireListedDesk(panel);
         panel.insertAdjacentHTML("beforeend", curator);
         wireCallAndDemoForms();
+        const { data: interfaceRows, error: interfaceError } = await supabase.from("interface_list").select("id,email,plays,plays_on,created_at").order("created_at");
+        panel.insertAdjacentHTML("beforeend", interfaceDeskMarkup(interfaceError ? null : interfaceRows));
+        wireInterfaceDesk(panel);
         panel.querySelector<HTMLButtonElement>(".copy-subscriber-emails")?.addEventListener("click", async () => {
           const emails = [...panel.querySelectorAll(".subscriber-list li")]
             .map((item) => item.textContent?.trim() ?? "")
@@ -2295,7 +2304,12 @@ async function render(): Promise<void> {
       return;
     case "interface":
       appView.innerHTML = interfaceView(route.arg, publishingEmail, releases.filter((release) => release.tracklist && /interface/i.test(release.title)), embed);
-      wireInterface(appView, publishingEmail);
+      wireInterface(appView, async (entry) => {
+        if (!supabase) return copy.interface.listError;
+        const { error } = await supabase.from("interface_list").insert(entry);
+        // 23505: already on the list. Say the same thing, so nobody can test who has joined.
+        return error && error.code !== "23505" ? copy.interface.listError : "";
+      });
       return;
     case "studio":
       appView.innerHTML = await studioView();
