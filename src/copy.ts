@@ -364,6 +364,7 @@ export const copy = {
     heroTitle: "Battle ready DJ gear for performance on a go.",
     heroText: "Four decks, two platters and one mixer, around your own laptop. Meant to feel good and serve long.",
     heroImageAlt: "Rendering of the BH INTERFACE desk with a laptop in the middle, on a wheeled stand in a dark studio",
+    heroTape: "own your gear",
     heroStatus: "3D rendering, shown with add-ons. The desk is not built yet and not for sale.",
     contact: "Write to BONHOMME",
     contactSubject: "INTERFACE",
@@ -448,6 +449,7 @@ export const copy = {
     mixTracklist: "Tracklist",
     mixListen: "Open on Mixcloud",
     guestTitle: "Everyone has access",
+    guestTitleMark: "has",
     guestText: "This is INTERFACE on a guest's phone. While the DJ plays, anyone in the room can get the next track ready.",
     guestSteps: [
       { what: "Pick", text: "Choose one of the songs the DJ has opened to the room." },
@@ -459,12 +461,13 @@ export const copy = {
     guestCaption: "A guest's phone, from the demo",
     guestImageAlt: "Phone screen with four stem lanes, tempo and pitch, and an Add to cue button",
     ownTitle: "Own your gear",
+    ownImageAlt: "Drawing of the desk in pieces, ready to assemble, with a screwdriver beside it",
     ownLead: "What we are building it to be:",
     ownPoints: [
-      "Bought once, with no subscription.",
-      "Held together with normal screws, with spare parts you can order and fit yourself.",
-      "One plug for every module, so an old desk can learn something new.",
-      "Run by open source software.",
+      { old: "Subscribe.", text: "Bought once, with no subscription." },
+      { old: "Do not open.", text: "Held together with normal screws, with spare parts you can order and fit yourself." },
+      { old: "Upgrade.", text: "One plug for every module, so an old desk can learn something new." },
+      { old: "Locked.", text: "Run by open source software." },
     ],
     planTitle: "Where it stands",
     planSteps: [
