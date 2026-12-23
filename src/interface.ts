@@ -147,7 +147,7 @@ export function interfaceView(slug: string, contactEmail: string, mixes: Interfa
     ${mixesMarkup(mixes, embed)}
 
     <section class="if-guest">
-      <figure><img src="${escapeHtml(phoneUrl)}" width="760" height="1645" loading="lazy" alt="${escapeHtml(c.guestImageAlt)}"><figcaption class="note">${escapeHtml(c.guestCaption)}</figcaption></figure>
+      <figure><div class="if-phone"><div class="if-phone-screen"><img src="${escapeHtml(phoneUrl)}" width="760" height="1645" loading="lazy" alt="${escapeHtml(c.guestImageAlt)}"></div></div><figcaption class="note">${escapeHtml(c.guestCaption)}</figcaption></figure>
       <div class="if-copy">
         <h3>${escapeHtml(c.guestTitle)}</h3>
         <p>${escapeHtml(c.guestText)}</p>
