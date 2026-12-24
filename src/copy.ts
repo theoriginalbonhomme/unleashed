@@ -368,7 +368,7 @@ export const copy = {
     heroStatus: "3D rendering, shown with add-ons. The desk is not built yet and not for sale.",
     contact: "Write to BONHOMME",
     contactSubject: "INTERFACE",
-    deskTitle: "This is one desk",
+    deskTitle: "This is a desk",
     deskImageAlt: "Rendering of the desk on its own: four decks, two platters, the mixer and a laptop in its dock",
     deskParts: [
       "Four decks with two platters",
